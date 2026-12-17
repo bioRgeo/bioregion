@@ -717,7 +717,7 @@ This creates a GDF file with nodes (sites and species) and edges
 In gephi, this network can be visualised as follows, after applying a
 layout algorithm:
 
-![Network fish basic](figures/05_network_fish_basic.png)
+![Network fish basic](figures/a5_network_fish_basic.png)
 
 ### 5.2 Unipartite network with edge weights
 
@@ -748,7 +748,7 @@ exportGDF(fish_sim,
 ```
 
 ![Network fish unipartite
-weighted](figures/05_network_fish_unipartite_weighted.png)
+weighted](figures/a5_network_fish_unipartite_weighted.png)
 
 This creates a unipartite network where nodes are sites and edges
 represent the Jaccard similarity index. The edge weight indicates how
@@ -800,10 +800,10 @@ exportGDF(fishdf,
 ```
 
 ![Network fish bipartite
-infomap](figures/05_map_fish_bipartite_infomap.png)
+infomap](figures/a5_map_fish_bipartite_infomap.png)
 
 ![Network fish bipartite
-colored](figures/05_network_fish_bipartite_colored.png)
+colored](figures/a5_network_fish_bipartite_colored.png)
 
 ### 5.4 Visualizing in Gephi
 

@@ -7,22 +7,25 @@ This tutorial aims at describing the different features of the R package
 a transparent methodological framework to compare bioregionalization
 methods. Below is the typical flow chart of bioregions’ identification
 based on a site-species bipartite network or co-occurrence matrix with
-`bioregion` (Figure 1). This workflow can be divided into four main
-steps:
+`bioregion`. This workflow can be divided into four main steps:
 
-1.  Preprocess the data (matrix or network formats)
-2.  Compute similarity/dissimilarity metrics between sites based on
-    species composition
-3.  Run the different algorithms to identify different set of bioregions
-4.  Evaluate and visualize the results
+[1.
+Formatting:](https://bioRgeo.github.io/bioregion/articles/a0_terminology.html#formatting)
+Preprocess the data (matrix or network formats).  
+[2.
+(Dis)similarity:](https://bioRgeo.github.io/bioregion/articles/a0_terminology.html#formatting)
+Compute similarity/dissimilarity metrics between sites based on species
+composition.  
+[3.
+Clustering:](https://bioRgeo.github.io/bioregion/articles/a0_terminology.html#formatting)
+Run the different algorithms to identify different set of bioregions.  
+[4.
+Analysis:](https://bioRgeo.github.io/bioregion/articles/a0_terminology.html#formatting)
+Evaluate and visualize the results.
 
   
 
 ![Workflow of the bioregion package.](../reference/figures/workflow.png)
-
-  
-
-**Figure 1: Workflow of the bioregion’s package.**
 
   
 

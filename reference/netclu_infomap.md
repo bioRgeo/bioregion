@@ -24,7 +24,7 @@ netclu_infomap(
   site_col = 1,
   species_col = 2,
   return_node_type = "both",
-  version = "2.8.0",
+  version = "2.16.0",
   binpath = "tempdir",
   check_install = TRUE,
   path_temp = "infomap_temp",
@@ -244,6 +244,6 @@ colnames(comat) <- paste0("Species", 1:10)
 
 net <- similarity(comat, metric = "Simpson")
 com <- netclu_infomap(net)
-#> Infomap 2.8.0 is not installed... Please have a look at https//bioRgeo.github.io/bioregion/articles/a1_install_binary_files.html for more details.
-#> It should be located in /tmp/RtmpuTf1Er/bin/INFOMAP/2.8.0/
+#> Infomap 2.16.0 is not installed... Please have a look at https//bioRgeo.github.io/bioregion/articles/a1_install_binary_files.html for more details.
+#> It should be located in /tmp/Rtmpi3xfjF/bin/INFOMAP/2.16.0/
 ```

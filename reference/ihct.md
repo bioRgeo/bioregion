@@ -367,7 +367,6 @@ Associated functions:
 ## Author
 
 Boris Leroy (<leroy.boris@gmail.com>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
 Maxime Lenormand (<maxime.lenormand@inrae.fr>)
 
 ## Examples

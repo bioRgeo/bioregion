@@ -445,22 +445,22 @@ comp_j
 ```
 
     ## Unit: microseconds
-    ##            expr        min         lq        mean      median         uq
-    ##      adespatial 345992.579 347133.724 351549.5418 351188.4395 355898.199
-    ##        betapart   1265.950   1343.855   2547.4087   1403.6295   1439.888
-    ##       bioregion   7285.469   8757.615   9858.3447   9545.0695  11204.699
-    ##    ecodist_dist 114496.798 128267.437 172076.7888 145716.3680 152948.358
-    ##  ecodist_bcdist   2990.621   3032.273   3050.5560   3048.2815   3059.313
-    ##       vegan_veg   1048.437   1101.616   1364.9009   1343.4850   1653.746
-    ##    vegan_design    783.974    927.537    974.6974    986.3095   1056.118
+    ##            expr        min         lq        mean     median         uq
+    ##      adespatial 313338.686 326027.498 328258.4229 330651.081 331611.939
+    ##        betapart    957.569   1002.075   1106.9137   1095.374   1203.476
+    ##       bioregion   6332.167   7525.508   8115.8064   7767.965   9412.563
+    ##    ecodist_dist  88396.052  93576.141 106536.6674 102609.834 120555.273
+    ##  ecodist_bcdist   2322.094   2345.029   2430.3209   2429.956   2508.283
+    ##       vegan_veg    873.503    928.796   1053.2545   1060.217   1157.076
+    ##    vegan_design    621.728    710.049    776.3162    768.847    821.416
     ##         max neval
-    ##  358282.239    10
-    ##   12724.355    10
-    ##   12400.885    10
-    ##  470200.988    10
-    ##    3160.574    10
-    ##    1661.948    10
-    ##    1123.488    10
+    ##  340341.674    10
+    ##    1326.770    10
+    ##   10186.878    10
+    ##  126699.730    10
+    ##    2532.238    10
+    ##    1289.103    10
+    ##    1010.267    10
 
 On this very small example, the functions from
 [vegan](https://cran.r-project.org/package=vegan) outperform the others
@@ -558,23 +558,23 @@ we proceed with a comparison of their computation times.
 comp_bc
 ```
 
-    ## Unit: milliseconds
-    ##            expr        min         lq       mean     median         uq
-    ##      adespatial 348.310671 351.452697 357.521658 357.396333 361.085411
-    ##        betapart 251.981312 255.081897 261.377236 260.847068 265.600006
-    ##       bioregion   8.182631   8.454785  10.101253   8.752427   8.908680
-    ##    ecodist_dist  87.420149  90.728632 134.148466  98.323300 103.465416
-    ##  ecodist_bcdist   5.263056   5.279350   5.301911   5.306531   5.319940
-    ##       vegan_veg   1.019353   1.057471   1.072558   1.069759   1.093884
-    ##    vegan_design   1.076749   1.107555   1.186458   1.210027   1.242024
+    ## Unit: microseconds
+    ##            expr        min         lq        mean      median         uq
+    ##      adespatial 319965.533 324265.518 330104.1074 329963.4545 337007.570
+    ##        betapart 183995.733 188487.835 195191.8990 195187.8155 201793.015
+    ##       bioregion   5689.228   6315.943   6756.3967   6410.4070   6616.591
+    ##    ecodist_dist  69402.736  71059.908 120681.0455  85969.7530  97822.527
+    ##  ecodist_bcdist   4271.413   4402.248   4475.5953   4445.3770   4574.284
+    ##       vegan_veg    899.612    920.393    950.8207    945.5560    957.399
+    ##    vegan_design    754.556    793.935    839.7851    807.2395    846.834
     ##         max neval
-    ##  373.863507    10
-    ##  274.903792    10
-    ##   22.454625    10
-    ##  454.378622    10
-    ##    5.333921    10
-    ##    1.142717    10
-    ##    1.278249    10
+    ##  338838.440    10
+    ##  205208.331    10
+    ##   10408.879    10
+    ##  450240.277    10
+    ##    4759.762    10
+    ##    1073.161    10
+    ##     988.544    10
 
 The functions from [vegan](https://cran.r-project.org/package=vegan)
 continue to outperform the others. They are again followed by `bcdist`,
@@ -598,7 +598,7 @@ also include the results from a single simulation with 10,000 sites and
 species.
 
 ![Computation times for the Jaccard dissimilarity
-metric.](figures/comparison_Jaccard.png)
+metric.](figures/a3_comparison_Jaccard.png)
 
 A similar plot showing the results obtained for the Bray-Curtis
 dissimilarity metric is available below. In this case, the results based
@@ -606,7 +606,7 @@ on a single simulation with 10,000 sites and species exclude
 `beta.pair.abund` because it took too much time to compute.
 
 ![Computation times for the Bray-Curtis dissimilarity
-metric.](figures/comparison_Bray-Curtis.png)
+metric.](figures/a3_comparison_Bray-Curtis.png)
 
 ## 5. Importing pairwise (dis)similarity metrics from other packages into bioregion
 

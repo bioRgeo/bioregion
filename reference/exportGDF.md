@@ -122,7 +122,6 @@ exported network, and a warning will be issued.
 ## Author
 
 Boris Leroy (<leroy.boris@gmail.com>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
 Maxime Lenormand (<maxime.lenormand@inrae.fr>)
 
 ## Examples

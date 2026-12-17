@@ -43,7 +43,6 @@ both.
 ## Author
 
 Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
 Boris Leroy (<leroy.boris@gmail.com>)
 
 ## Examples
