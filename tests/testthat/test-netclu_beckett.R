@@ -120,7 +120,7 @@ test_that("valid output", {
   
   clust1 <- netclu_beckett(fdf, seed = 1)
   clust2 <- netclu_beckett(fdf, seed = 1)
-  expect_equal(sum(clust1$clusters$K_6==clust2$clusters$K_6), 66)
+  expect_equal(sum(clust1$clusters$K_5==clust2$clusters$K_5), 66)
   
   clust1 <- netclu_beckett(vdf, seed = 1)
   clust2 <- netclu_beckett(vdf, seed = 1)

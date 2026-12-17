@@ -95,7 +95,8 @@ test_that("summary works for unipartite netclu_infomap with hierarchy", {
                                            bipartite = FALSE,
                                            bipartite_version = FALSE,
                                            show_hierarchy = TRUE,
-                                           seed = 123)
+                                           seed = 123,
+                                           version = "2.8.0")
   
   # Test that summary runs without error
   expect_no_error(quietly(summary(clust_infomap_uni_hier)))
@@ -234,7 +235,8 @@ test_that("display_hierarchy function works correctly", {
                                        bipartite = FALSE,
                                        bipartite_version = FALSE,
                                        show_hierarchy = TRUE,
-                                       seed = 123)
+                                       seed = 123,
+                                       version = "2.8.0")
   
   # Test that display_hierarchy function is called properly
   quietly(

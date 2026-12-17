@@ -46,6 +46,5 @@ clu_sites <- site_species_subset(clu, node_type = "site")
 }
 \author{
 Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
 Boris Leroy (\email{leroy.boris@gmail.com})
 }

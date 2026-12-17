@@ -370,6 +370,5 @@ Associated functions:
 }
 \author{
 Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
 Maxime Lenormand (\email{maxime.lenormand@inrae.fr})
 }

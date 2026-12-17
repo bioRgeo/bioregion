@@ -21,7 +21,7 @@ netclu_infomap(
   site_col = 1,
   species_col = 2,
   return_node_type = "both",
-  version = "2.8.0",
+  version = "2.16.0",
   binpath = "tempdir",
   check_install = TRUE,
   path_temp = "infomap_temp",

@@ -233,8 +233,8 @@ test_that("valid output", {
   
   clust1 <- netclu_infomap(fdf, seed = 1)
   clust2 <- netclu_infomap(fdf, seed = 1)
-  expect_equal(sum(clust1$clusters$K_8==clust2$clusters$K_8), 266)
-  expect_equal(sum(clust1$clusters$K_10==clust2$clusters$K_10), 266)
+  expect_equal(sum(clust1$clusters$K_9==clust2$clusters$K_9), 266)
+  expect_equal(sum(clust1$clusters$K_11==clust2$clusters$K_11), 266)
   
   clust1 <- netclu_infomap(vdf, seed = 1)
   clust2 <- netclu_infomap(vdf, seed = 1)

@@ -956,7 +956,7 @@ controls <- function(args = NULL, data = NULL, type = "input_net") {
 #  - natural_order                                                                                #
 ###################################################################################################
 
-# convert_metric_names
+# convert_metric_names #########################################################
 convert_metric_names <- function(metrics) {
   
   if(!is.null(metrics)){
@@ -1014,8 +1014,9 @@ convert_metric_names <- function(metrics) {
   
   metrics
 }
+################################################################################
 
-# n_clust_from_optimal_n
+# n_clust_from_optimal_n #######################################################
 # Extracts the optimal number(s) of clusters from a find_optimal_n() output
 # so that it can be used as n_clust in cut_tree(), hclu_hierarclust() and
 # hclu_diana(). The optimal numbers of all metrics are pooled.
@@ -1032,7 +1033,7 @@ n_clust_from_optimal_n <- function(optimal_n) {
 
   n_clust
 }
-
+################################################################################
 
 # reformat_hierarchy ###########################################################
 reformat_hierarchy <- function(input, algo = "infomap", integerize = FALSE) {
@@ -1316,7 +1317,6 @@ tree_eval_extra <- function(tree, dist_mat) {
   
   c(sdr, ac)
 }
-
 ################################################################################
 
 # sbgc #########################################################################
