@@ -115,7 +115,10 @@ test_that("valid output", {
                        minimum = FALSE,
                        show_hierarchy = FALSE,
                        algorithm_in_output = TRUE)
-  # behaviour changed in optics 1.3.0, so we test equality differently now
+  # Both calls use identical settings, so they must give identical results.
+  # We deliberately do not test hard-coded cluster counts or label order:
+  # OPTICS leaf order and tie-breaking are implementation details of dbscan
+  # that can change between versions without the clustering being wrong.
   expect_identical(clust1$clusters, clust2$clusters)
   
   clust1 <- hclu_optics(dissim,
@@ -127,13 +130,15 @@ test_that("valid output", {
                         index = 5,
                         show_hierarchy = TRUE)
   expect_equal(clust2$inputs$hierarchical, TRUE)
-  # the number of clusters depends on the dbscan version, so it is read from
-  # the output rather than hard-coded
+  # The flat solution must not depend on show_hierarchy. Compare the two
+  # partitions up to relabeling instead of using fixed cluster names/counts
+  # (e.g., "K_19"), which depend on the dbscan version. In the cross-table of
+  # the two partitions each row and column then has exactly one non-zero cell.
   k_flat <- colnames(clust1$clusters)[2]
   expect_true(k_flat %in% colnames(clust2$clusters))
   tab12 <- table(clust1$clusters[[k_flat]], clust2$clusters[[k_flat]])
-  expect_equal(nrow(tab12), ncol(tab12))
   expect_true(all(rowSums(tab12 > 0) == 1))
+  expect_true(all(colSums(tab12 > 0) == 1))
   
   # Test data_type with different dissimilarity metrics
   clust <- hclu_optics(dissim, index = "Simpson", minPts = 3, xi = 0.05)
