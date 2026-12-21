@@ -131,6 +131,7 @@ function which is based on the steepness of the reachability plot (see
 
 Hahsler M, Piekenbrock M & Doran D (2019) Dbscan: Fast density-based
 clustering with R. *Journal of Statistical Software* 91, 1–30.
+[10.18637/jss.v091.i01](https://doi.org/10.18637/jss.v091.i01)
 
 ## See also
 
@@ -139,12 +140,6 @@ For more details illustrated with a practical example, see the vignette:
 
 Associated functions:
 [nhclu_dbscan](https://bioRgeo.github.io/bioregion/reference/nhclu_dbscan.md)
-
-## Author
-
-Boris Leroy (<leroy.boris@gmail.com>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)
 
 ## Examples
 

@@ -152,7 +152,8 @@ only the species nodes.
 ## References
 
 Traag VA, Waltman L & Van Eck NJ (2019) From Louvain to Leiden:
-guaranteeing well-connected communities. *Scientific reports* 9, 5233.
+Guaranteeing well-connected communities. *Scientific reports* 9, 5233.
+[10.1038/s41598-019-41695-z](https://doi.org/10.1038/s41598-019-41695-z)
 
 ## See also
 
@@ -163,12 +164,6 @@ Associated functions:
 [netclu_infomap](https://bioRgeo.github.io/bioregion/reference/netclu_infomap.md)
 [netclu_louvain](https://bioRgeo.github.io/bioregion/reference/netclu_louvain.md)
 [netclu_oslom](https://bioRgeo.github.io/bioregion/reference/netclu_oslom.md)
-
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Boris Leroy (<leroy.boris@gmail.com>)
 
 ## Examples
 

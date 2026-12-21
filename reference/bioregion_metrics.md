@@ -69,12 +69,6 @@ Associated functions:
 [site_species_metrics](https://bioRgeo.github.io/bioregion/reference/site_species_metrics.md)
 [bioregionalization_metrics](https://bioRgeo.github.io/bioregion/reference/bioregionalization_metrics.md)
 
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Boris Leroy (<leroy.boris@gmail.com>)
-
 ## Examples
 
 ``` r

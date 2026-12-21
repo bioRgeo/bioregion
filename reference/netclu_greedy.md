@@ -117,6 +117,7 @@ species nodes.
 
 Clauset A, Newman MEJ & Moore C (2004) Finding community structure in
 very large networks. *Phys. Rev. E* 70, 066111.
+[10.1103/PhysRevE.70.066111](https://doi.org/10.1103/PhysRevE.70.066111)
 
 ## See also
 
@@ -127,12 +128,6 @@ Associated functions:
 [netclu_infomap](https://bioRgeo.github.io/bioregion/reference/netclu_infomap.md)
 [netclu_louvain](https://bioRgeo.github.io/bioregion/reference/netclu_louvain.md)
 [netclu_oslom](https://bioRgeo.github.io/bioregion/reference/netclu_oslom.md)
-
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Boris Leroy (<leroy.boris@gmail.com>)
 
 ## Examples
 

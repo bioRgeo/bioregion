@@ -106,9 +106,9 @@ distances.
 
 ## References
 
-Kaufman L & Rousseeuw PJ (2009) Finding groups in data: An introduction
-to cluster analysis. In & Sons. JW (ed.), Finding groups in data: An
-introduction to cluster analysis.
+Kaufman L & Rousseeuw PJ (2009) *Finding groups in data: An introduction
+to cluster analysis*. John Wiley & Sons, Hoboken, NJ.
+[10.1002/9780470316801](https://doi.org/10.1002/9780470316801)
 
 ## See also
 
@@ -121,12 +121,6 @@ Associated functions:
 [nhclu_dbscan](https://bioRgeo.github.io/bioregion/reference/nhclu_dbscan.md)
 [nhclu_kmeans](https://bioRgeo.github.io/bioregion/reference/nhclu_kmeans.md)
 [nhclu_affprop](https://bioRgeo.github.io/bioregion/reference/nhclu_affprop.md)
-
-## Author
-
-Boris Leroy (<leroy.boris@gmail.com>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)
 
 ## Examples
 

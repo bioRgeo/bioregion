@@ -89,13 +89,15 @@ of species composition.
 
 ## References
 
-Baselga A (2012) The Relationship between Species Replacement,
-Dissimilarity Derived from Nestedness, and Nestedness. *Global Ecology
+Baselga A (2012) The relationship between species replacement,
+dissimilarity derived from nestedness, and nestedness. *Global Ecology
 and Biogeography* 21, 1223–1232.
+[10.1111/j.1466-8238.2011.00756.x](https://doi.org/10.1111/j.1466-8238.2011.00756.x)
 
 Baselga A (2013) Separating the two components of abundance-based
-dissimilarity: balanced changes in abundance vs. abundance gradients.
+dissimilarity: Balanced changes in abundance vs. abundance gradients.
 *Methods in Ecology and Evolution* 4, 552–557.
+[10.1111/2041-210X.12029](https://doi.org/10.1111/2041-210X.12029)
 
 ## See also
 
@@ -105,12 +107,6 @@ For more details illustrated with a practical example, see the vignette:
 Associated functions:
 [dissimilarity](https://bioRgeo.github.io/bioregion/reference/dissimilarity.md)
 [similarity_to_dissimilarity](https://bioRgeo.github.io/bioregion/reference/similarity_to_dissimilarity.md)
-
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Boris Leroy (<leroy.boris@gmail.com>)
 
 ## Examples
 

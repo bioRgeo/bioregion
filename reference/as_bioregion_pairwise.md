@@ -97,15 +97,9 @@ Associated functions:
 [similarity](https://bioRgeo.github.io/bioregion/reference/similarity.md)
 [bind_pairwise](https://bioRgeo.github.io/bioregion/reference/bind_pairwise.md)
 
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Boris Leroy (<leroy.boris@gmail.com>)
-
 ## Examples
 
 ``` r
-
 mat <- matrix(runif(100), 10, 10)
 rownames(mat) <- paste0("s",1:10)
 

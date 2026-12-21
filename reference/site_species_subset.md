@@ -40,11 +40,6 @@ This function allows you to extract a specific type of node (either
 sites or species) from any `bioregion.clusters` object that includes
 both.
 
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Boris Leroy (<leroy.boris@gmail.com>)
-
 ## Examples
 
 ``` r

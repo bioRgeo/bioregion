@@ -281,11 +281,6 @@ Associated functions:
 [bioregion_colors](https://bioRgeo.github.io/bioregion/reference/bioregion_colors.md)
 [map_bioregions](https://bioRgeo.github.io/bioregion/reference/map_bioregions.md)
 
-## Author
-
-Boris Leroy (<leroy.boris@gmail.com>)  
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)
-
 ## Examples
 
 ``` r

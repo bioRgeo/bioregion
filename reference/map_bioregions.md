@@ -115,12 +115,6 @@ For more details illustrated with a practical example, see the vignette:
 Associated functions:
 [bioregion_colors](https://bioRgeo.github.io/bioregion/reference/bioregion_colors.md)
 
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Boris Leroy (<leroy.boris@gmail.com>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)
-
 ## Examples
 
 ``` r

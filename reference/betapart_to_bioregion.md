@@ -32,12 +32,6 @@ This function is deprecated, use
 [as_bioregion_pairwise](https://bioRgeo.github.io/bioregion/reference/as_bioregion_pairwise.md)
 instead.
 
-## Author
-
-Boris Leroy (<leroy.boris@gmail.com>)  
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)
-
 ## Examples
 
 ``` r

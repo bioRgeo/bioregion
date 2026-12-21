@@ -61,12 +61,6 @@ Associated functions:
 [dissimilarity](https://bioRgeo.github.io/bioregion/reference/dissimilarity.md)
 similarity_to_dissimilarity
 
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Boris Leroy (<leroy.boris@gmail.com>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)
-
 ## Examples
 
 ``` r

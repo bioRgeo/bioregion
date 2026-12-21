@@ -223,8 +223,9 @@ only the species nodes.
 
 ## References
 
-Blondel VD, Guillaume JL, Lambiotte R & Mech ELJS (2008) Fast unfolding
-of communities in large networks. *J. Stat. Mech.* 10, P10008.
+Blondel VD, Guillaume JL, Lambiotte R & Lefebvre E (2008) Fast unfolding
+of communities in large networks. *J. Stat. Mech* 2008, P10008.
+[10.1088/1742-5468/2008/10/P10008](https://doi.org/10.1088/1742-5468/2008/10/P10008)
 
 ## See also
 
@@ -235,12 +236,6 @@ Associated functions:
 [netclu_infomap](https://bioRgeo.github.io/bioregion/reference/netclu_infomap.md)
 [netclu_greedy](https://bioRgeo.github.io/bioregion/reference/netclu_greedy.md)
 [netclu_oslom](https://bioRgeo.github.io/bioregion/reference/netclu_oslom.md)
-
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Boris Leroy (<leroy.boris@gmail.com>)
 
 ## Examples
 

@@ -217,7 +217,8 @@ only the species nodes.
 
 Rosvall M & Bergstrom CT (2008) Maps of random walks on complex networks
 reveal community structure. *Proceedings of the National Academy of
-Sciences* 105, 1118-1123.
+Sciences* 105, 1118–1123.
+[10.1073/pnas.0706851105](https://doi.org/10.1073/pnas.0706851105)
 
 ## See also
 
@@ -229,12 +230,6 @@ Associated functions:
 [netclu_louvain](https://bioRgeo.github.io/bioregion/reference/netclu_louvain.md)
 [netclu_oslom](https://bioRgeo.github.io/bioregion/reference/netclu_oslom.md)
 
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Boris Leroy (<leroy.boris@gmail.com>)
-
 ## Examples
 
 ``` r
@@ -245,5 +240,5 @@ colnames(comat) <- paste0("Species", 1:10)
 net <- similarity(comat, metric = "Simpson")
 com <- netclu_infomap(net)
 #> Infomap 2.16.0 is not installed... Please have a look at https//bioRgeo.github.io/bioregion/articles/a1_install_binary_files.html for more details.
-#> It should be located in /tmp/RtmpPSBWe1/bin/INFOMAP/2.16.0/
+#> It should be located in /tmp/RtmpxpmZdt/bin/INFOMAP/2.16.0/
 ```

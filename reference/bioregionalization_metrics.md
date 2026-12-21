@@ -111,14 +111,14 @@ bioregionalization and its partition(s).
 
 ## References
 
-Holt BG, Lessard J, Borregaard MK, Fritz SA, Araújo MB, Dimitrov D,
-Fabre P, Graham CH, Graves GR, Jønsson Ka, Nogués-Bravo D, Wang Z,
-Whittaker RJ, Fjeldså J & Rahbek C (2013) An update of Wallace's
-zoogeographic regions of the world. *Science* 339, 74-78.
+Holt BG, Lessard J-P, Borregaard MK *et al.* (2013) An update of
+Wallace’s zoogeographic regions of the world. *Science* 339, 74–78.
+[10.1126/science.1228282](https://doi.org/10.1126/science.1228282)
 
 Kreft H & Jetz W (2010) A framework for delineating biogeographical
 regions based on species distributions. *Journal of Biogeography* 37,
-2029-2053.
+2029–2053.
+[10.1111/j.1365-2699.2010.02375.x](https://doi.org/10.1111/j.1365-2699.2010.02375.x)
 
 ## See also
 
@@ -128,12 +128,6 @@ For more details illustrated with a practical example, see the vignette:
 Associated functions:
 [compare_bioregionalizations](https://bioRgeo.github.io/bioregion/reference/compare_bioregionalizations.md)
 [find_optimal_n](https://bioRgeo.github.io/bioregion/reference/find_optimal_n.md)
-
-## Author
-
-Boris Leroy (<leroy.boris@gmail.com>)  
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)
 
 ## Examples
 

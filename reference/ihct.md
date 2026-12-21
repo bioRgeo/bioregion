@@ -342,18 +342,21 @@ already rebuilds the trees at every division.
 
 ## References
 
-Dapporto L, Ramazzotti M, Fattorini S, Talavera G, Vila R & Dennis RLH
-(2013) Recluster: an unbiased clustering procedure for beta-diversity
-turnover. *Ecography* 36, 1070–1075.
-
 Dapporto L, Ciolli G, Dennis RLH, Fox R & Shreeve TG (2015) A new
 procedure for extrapolating turnover regionalization at mid-small
 spatial scales, tested on British butterflies. *Methods in Ecology and
 Evolution* 6, 1287–1297.
+[10.1111/2041-210X.12415](https://doi.org/10.1111/2041-210X.12415)
+
+Dapporto L, Ramazzotti M, Fattorini S, Talavera G, Vila R & Dennis RLH
+(2013) Recluster: An unbiased clustering procedure for beta-diversity
+turnover. *Ecography* 36, 1070–1075.
+[10.1111/j.1600-0587.2013.00444.x](https://doi.org/10.1111/j.1600-0587.2013.00444.x)
 
 Kreft H & Jetz W (2010) A framework for delineating biogeographical
 regions based on species distributions. *Journal of Biogeography* 37,
 2029–2053.
+[10.1111/j.1365-2699.2010.02375.x](https://doi.org/10.1111/j.1365-2699.2010.02375.x)
 
 ## See also
 
@@ -363,11 +366,6 @@ For more details illustrated with a practical example, see the vignette:
 Associated functions:
 [hclu_hierarclust](https://bioRgeo.github.io/bioregion/reference/hclu_hierarclust.md)
 [cut_tree](https://bioRgeo.github.io/bioregion/reference/cut_tree.md)
-
-## Author
-
-Boris Leroy (<leroy.boris@gmail.com>)  
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)
 
 ## Examples
 
@@ -391,28 +389,28 @@ plot(tree)
 
 cut_tree(tree, n_clust = 3)
 #> Determining the cut height to reach 3 groups...
-#> --> 0.0738586725862941
+#> --> 0.104256478475228
 #>            ID K_3
 #> Site1   Site1   1
-#> Site10 Site10   1
-#> Site11 Site11   1
-#> Site12 Site12   1
+#> Site10 Site10   2
+#> Site11 Site11   2
+#> Site12 Site12   2
 #> Site13 Site13   2
-#> Site14 Site14   1
-#> Site15 Site15   1
-#> Site16 Site16   1
-#> Site17 Site17   1
-#> Site18 Site18   1
-#> Site19 Site19   1
+#> Site14 Site14   2
+#> Site15 Site15   2
+#> Site16 Site16   2
+#> Site17 Site17   3
+#> Site18 Site18   2
+#> Site19 Site19   2
 #> Site2   Site2   2
-#> Site20 Site20   1
-#> Site3   Site3   1
-#> Site4   Site4   1
-#> Site5   Site5   1
-#> Site6   Site6   1
-#> Site7   Site7   1
-#> Site8   Site8   1
-#> Site9   Site9   3
+#> Site20 Site20   2
+#> Site3   Site3   2
+#> Site4   Site4   2
+#> Site5   Site5   2
+#> Site6   Site6   2
+#> Site7   Site7   2
+#> Site8   Site8   2
+#> Site9   Site9   2
 
 # Fastest setting: build the randomized trees once, at the first division,
 # and reuse them all the way down

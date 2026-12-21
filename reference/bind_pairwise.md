@@ -53,11 +53,6 @@ Associated functions:
 [similarity](https://bioRgeo.github.io/bioregion/reference/similarity.md)
 [as_bioregion_pairwise](https://bioRgeo.github.io/bioregion/reference/as_bioregion_pairwise.md)
 
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Boris Leroy (<leroy.boris@gmail.com>)
-
 ## Examples
 
 ``` r

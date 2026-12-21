@@ -245,7 +245,7 @@ formulas):
 
 - [**rho**](https://biorgeo.github.io/bioregion/articles/a5_2_summary_metrics.html#rho-occurrence):
   Standardized contribution index comparing observed vs. expected
-  co-occurrence under random association (Lenormand 2019).
+  co-occurrence under random association (Lenormand et al. 2019).
 
 - **core_terms**: Raw counts (n, n_b, n_s, n_sb) for custom
   calculations.
@@ -334,20 +334,23 @@ Strict matching between entity IDs (site and species IDs) in
 ## References
 
 De Cáceres M & Legendre P (2009) Associations between species and groups
-of sites: indices and statistical inference. *Ecology* 90, 3566–3574.
+of sites: Indices and statistical inference. *Ecology* 90, 3566–3574.
+[10.1890/08-1823.1](https://doi.org/10.1890/08-1823.1)
 
 Denelle P, Violle C & Munoz F (2020) Generalist plants are more
 competitive and more functionally similar to each other than specialist
-plants: insights from network analyses. *Journal of Biogeography* 47,
-1922–-1933.
+plants: Insights from network analyses. *Journal of Biogeography* 47,
+1922–1933. [10.1111/jbi.13848](https://doi.org/10.1111/jbi.13848)
 
 Lenormand M, Papuga G, Argagnon O, Soubeyrand M, Alleaume S & Luque S
 (2019) Biogeographical network analysis of plant species distribution in
-the Mediterranean region. *Ecology and Evolution* 9, 237–250.
+the Mediterranean region. *Ecology and evolution* 9, 237–250.
+[10.1002/ece3.4718](https://doi.org/10.1002/ece3.4718)
 
 Rousseeuw PJ (1987) Silhouettes: A graphical aid to the interpretation
 and validation of cluster analysis. *Journal of Computational and
 Applied Mathematics* 20, 53–65.
+[10.1016/0377-0427(87)90125-7](https://doi.org/10.1016/0377-0427(87)90125-7)
 
 ## See also
 
@@ -357,12 +360,6 @@ For more details illustrated with a practical example, see the vignette:
 Associated functions:
 [bioregion_metrics](https://bioRgeo.github.io/bioregion/reference/bioregion_metrics.md)
 [bioregionalization_metrics](https://bioRgeo.github.io/bioregion/reference/bioregionalization_metrics.md)
-
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Boris Leroy (<leroy.boris@gmail.com>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)
 
 ## Examples
 

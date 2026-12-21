@@ -149,8 +149,9 @@ This function is based on the
 
 ## References
 
-Frey B & Dueck D (2007) Clustering by Passing Messages Between Data
-Points. *Science* 315, 972-976.
+Frey B & Dueck D (2007) Clustering by passing messages between data
+points. *Science* 315, 972–976.
+[10.1126/science.1136800](https://doi.org/10.1126/science.1136800)
 
 ## See also
 
@@ -163,12 +164,6 @@ Associated functions:
 [nhclu_dbscan](https://bioRgeo.github.io/bioregion/reference/nhclu_dbscan.md)
 [nhclu_kmeans](https://bioRgeo.github.io/bioregion/reference/nhclu_kmeans.md)
 nhclu_affprop
-
-## Author
-
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Boris Leroy (<leroy.boris@gmail.com>)  
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)
 
 ## Examples
 

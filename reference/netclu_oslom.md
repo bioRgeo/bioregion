@@ -210,6 +210,7 @@ columns indicates that no overlapping module was found for this node
 
 Lancichinetti A, Radicchi F, Ramasco JJ & Fortunato S (2011) Finding
 statistically significant communities in networks. *PLOS ONE* 6, e18961.
+[10.1371/journal.pone.0018961](https://doi.org/10.1371/journal.pone.0018961)
 
 ## See also
 
@@ -221,12 +222,6 @@ Associated functions:
 [netclu_infomap](https://bioRgeo.github.io/bioregion/reference/netclu_infomap.md)
 [netclu_louvain](https://bioRgeo.github.io/bioregion/reference/netclu_louvain.md)
 
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Boris Leroy (<leroy.boris@gmail.com>)
-
 ## Examples
 
 ``` r
@@ -237,5 +232,5 @@ colnames(comat) <- paste0("Species", 1:10)
 net <- similarity(comat, metric = "Simpson")
 com <- netclu_oslom(net)
 #> OSLOM is not installed... Please have a look at https://bioRgeo.github.io/bioregion/articles/a1_install_binary_files.html for more details.
-#> It should be located in /tmp/RtmpPSBWe1/bin/OSLOM/
+#> It should be located in /tmp/RtmpxpmZdt/bin/OSLOM/
 ```

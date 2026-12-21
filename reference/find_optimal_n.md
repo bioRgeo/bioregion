@@ -144,13 +144,13 @@ your bioregionalization.
 
 ## References
 
-Holt BG, Lessard J, Borregaard MK, Fritz SA, Araújo MB, Dimitrov D,
-Fabre P, Graham CH, Graves GR, Jønsson Ka, Nogués-Bravo D, Wang Z,
-Whittaker RJ, Fjeldså J & Rahbek C (2013) An update of Wallace's
-zoogeographic regions of the world. *Science* 339, 74-78.
-
 Ficetola GF, Mazel F & Thuiller W (2017) Global determinants of
 zoogeographical boundaries. *Nature Ecology & Evolution* 1, 0089.
+[10.1038/s41559-017-0089](https://doi.org/10.1038/s41559-017-0089)
+
+Holt BG, Lessard J-P, Borregaard MK *et al.* (2013) An update of
+Wallace’s zoogeographic regions of the world. *Science* 339, 74–78.
+[10.1126/science.1228282](https://doi.org/10.1126/science.1228282)
 
 ## See also
 
@@ -159,12 +159,6 @@ For more details illustrated with a practical example, see the vignette:
 
 Associated functions:
 [hclu_hierarclust](https://bioRgeo.github.io/bioregion/reference/hclu_hierarclust.md)
-
-## Author
-
-Boris Leroy (<leroy.boris@gmail.com>)  
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)
 
 ## Examples
 
@@ -189,13 +183,13 @@ bioreg
 #>  - Tree construction method:  average 
 #>  - Randomization of the dissimilarity matrix:  yes, number of trials 100 
 #>  - Method to compute the final tree:  Tree with the best cophenetic correlation coefficient 
-#>  - Cophenetic correlation coefficient:  0.825 
+#>  - Cophenetic correlation coefficient:  0.778 
 #>  - Number of clusters requested by the user:  5 6 7 8 9 10 
 #> Clustering results:
 #>  - Number of partitions:  6 
 #>  - Partitions are hierarchical
-#>  - Number of clusters:  5 6 7 8 9 10 
-#>  - Height of cut of the hierarchical tree: 0.255 0.232 0.214 0.201 0.19 0.181 
+#>  - Number of clusters:  5 6 7 8 9 11 
+#>  - Height of cut of the hierarchical tree: 0.272 0.252 0.247 0.234 0.221 0.204 
 
 evalmet <- bioregionalization_metrics(bioreg,
                                       eval_metrics = "anosim",
@@ -208,12 +202,12 @@ find_optimal_n(evalmet, criterion = 'increasing_step', plot = FALSE)
 #>  - Step method
 #> Search for an optimal number of clusters:
 #>  - 6  partition(s) evaluated
-#>  - Range of clusters explored: from  5  to  10 
+#>  - Range of clusters explored: from  5  to  11 
 #>  - Evaluated metric(s):  anosim 
 #> 
 #> Potential optimal partition(s):
 #>  - Criterion chosen to optimise the number of clusters:  increasing_step 
 #>    (step quantile chosen:  0.99  (i.e., only the top 1 %  increase  in evaluation metrics  are used as break points for the number of clusters)
 #>  - Optimal partition(s) of clusters for each metric:
-#> anosim - 6
+#> anosim - 9
 ```

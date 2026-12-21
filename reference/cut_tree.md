@@ -141,8 +141,9 @@ cutting heights cannot be determined in this case.
 ## References
 
 Langfelder P, Zhang B & Horvath S (2008) Defining clusters from a
-hierarchical cluster tree: the Dynamic Tree Cut package for R.
-*BIOINFORMATICS* 24, 719-720.
+hierarchical cluster tree: The Dynamic Tree Cut package for R.
+*Bioinformatics* 24, 719–720.
+[10.1093/bioinformatics/btm563](https://doi.org/10.1093/bioinformatics/btm563)
 
 ## See also
 
@@ -151,12 +152,6 @@ For more details illustrated with a practical example, see the vignette:
 
 Associated functions:
 [hclu_hierarclust](https://bioRgeo.github.io/bioregion/reference/hclu_hierarclust.md)
-
-## Author
-
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Boris Leroy (<leroy.boris@gmail.com>)
 
 ## Examples
 

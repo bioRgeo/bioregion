@@ -124,7 +124,8 @@ and adjust as needed based on clustering results.
 ## References
 
 Hahsler M, Piekenbrock M & Doran D (2019) Dbscan: Fast density-based
-clustering with R. *Journal of Statistical Software*, 91(1), 1–30.
+clustering with R. *Journal of Statistical Software* 91, 1–30.
+[10.18637/jss.v091.i01](https://doi.org/10.18637/jss.v091.i01)
 
 ## See also
 
@@ -137,12 +138,6 @@ Associated functions:
 [nhclu_kmeans](https://bioRgeo.github.io/bioregion/reference/nhclu_kmeans.md)
 [nhclu_pam](https://bioRgeo.github.io/bioregion/reference/nhclu_pam.md)
 [nhclu_affprop](https://bioRgeo.github.io/bioregion/reference/nhclu_affprop.md)
-
-## Author
-
-Boris Leroy (<leroy.boris@gmail.com>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)
 
 ## Examples
 
@@ -175,5 +170,4 @@ clust3 <- nhclu_dbscan(dissim, index = "Simpson", minPts = c(5, 10, 15, 20),
 
 
 
-     
 ```

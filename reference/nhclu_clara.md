@@ -110,9 +110,10 @@ package
 
 ## References
 
-Schubert E & Rousseeuw PJ (2019) Faster k-Medoids Clustering: Improving
-the PAM, CLARA, and CLARANS Algorithms. *Similarity Search and
-Applications* 11807, 171-187.
+Schubert E & Rousseeuw PJ (2019) Faster k-medoids clustering: Improving
+the PAM, CLARA, and CLARANS algorithms. *Similarity Search and
+Applications* 11807, 171–187.
+[10.1007/978-3-030-32047-8_16](https://doi.org/10.1007/978-3-030-32047-8_16)
 
 ## See also
 
@@ -125,12 +126,6 @@ Associated functions:
 [nhclu_kmeans](https://bioRgeo.github.io/bioregion/reference/nhclu_kmeans.md)
 [nhclu_pam](https://bioRgeo.github.io/bioregion/reference/nhclu_pam.md)
 [nhclu_affprop](https://bioRgeo.github.io/bioregion/reference/nhclu_affprop.md)
-
-## Author
-
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Boris Leroy (<leroy.boris@gmail.com>)  
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)
 
 ## Examples
 

@@ -120,9 +120,8 @@ which will automatically detect and apply the color scheme when present.
 
 ## References
 
-Color palettes from the `rcartocolor` package: Nowosad J (2018).
-"CARTOColors: color palettes inspired by CARTO."
-<https://github.com/Nowosad/rcartocolor>
+Nowosad J (2026) *Rcartocolor: ’CARTOColors’ palettes*.
+[10.32614/CRAN.package.rcartocolor](https://doi.org/10.32614/CRAN.package.rcartocolor)
 
 ## See also
 
@@ -131,11 +130,6 @@ For more details illustrated with a practical example, see the vignette:
 
 Associated functions:
 [map_bioregions](https://bioRgeo.github.io/bioregion/reference/map_bioregions.md)
-
-## Author
-
-Boris Leroy (<leroy.boris@gmail.com>)  
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)
 
 ## Examples
 

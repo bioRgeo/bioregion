@@ -120,9 +120,9 @@ species nodes.
 ## References
 
 Pons P & Latapy M (2005) Computing Communities in Large Networks Using
-Random Walks. In Yolum I, Güngör T, Gürgen F, Özturan C (eds.),
-*Computer and Information Sciences - ISCIS 2005*, Lecture Notes in
-Computer Science, 284-293.
+Random Walks. In: *Computer and Information Sciences - ISCIS 2005* (eds
+I Yolum, T Güngör, F Gürgen & C Özturan) pp. 284–293. Springer, Berlin,
+Heidelberg. [10.1007/11569596_31](https://doi.org/10.1007/11569596_31)
 
 ## See also
 
@@ -133,12 +133,6 @@ Associated functions:
 [netclu_infomap](https://bioRgeo.github.io/bioregion/reference/netclu_infomap.md)
 [netclu_louvain](https://bioRgeo.github.io/bioregion/reference/netclu_louvain.md)
 [netclu_oslom](https://bioRgeo.github.io/bioregion/reference/netclu_oslom.md)
-
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Boris Leroy (<leroy.boris@gmail.com>)
 
 ## Examples
 

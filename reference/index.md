@@ -49,6 +49,8 @@
   Iterative hierarchical consensus tree from a dissimilarity matrix
 - [`cut_tree()`](https://bioRgeo.github.io/bioregion/reference/cut_tree.md)
   : Cut a hierarchical tree
+- [`eval_tree()`](https://bioRgeo.github.io/bioregion/reference/eval_tree.md)
+  : Evaluate the fit of a tree to a dissimilarity matrix
 - [`hclu_diana()`](https://bioRgeo.github.io/bioregion/reference/hclu_diana.md)
   : Divisive hierarchical clustering based on dissimilarity or
   beta-diversity

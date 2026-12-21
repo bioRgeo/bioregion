@@ -123,6 +123,7 @@ only the species nodes.
 Raghavan UN, Albert R & Kumara S (2007) Near linear time algorithm to
 detect community structures in large-scale networks. *Physical Review E*
 76, 036106.
+[10.1103/PhysRevE.76.036106](https://doi.org/10.1103/PhysRevE.76.036106)
 
 ## See also
 
@@ -133,12 +134,6 @@ Associated functions:
 [netclu_infomap](https://bioRgeo.github.io/bioregion/reference/netclu_infomap.md)
 [netclu_louvain](https://bioRgeo.github.io/bioregion/reference/netclu_louvain.md)
 [netclu_oslom](https://bioRgeo.github.io/bioregion/reference/netclu_oslom.md)
-
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Boris Leroy (<leroy.boris@gmail.com>)
 
 ## Examples
 

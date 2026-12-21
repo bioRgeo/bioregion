@@ -70,9 +70,3 @@ are available.
 
 For more details illustrated with a practical example, see the vignette:
 <https://biorgeo.github.io/bioregion/articles/a1_install_binary_files.html>.
-
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Boris Leroy (<leroy.boris@gmail.com>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)

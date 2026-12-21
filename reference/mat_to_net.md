@@ -61,12 +61,6 @@ For more details illustrated with a practical example, see the vignette:
 Associated functions:
 [net_to_mat](https://bioRgeo.github.io/bioregion/reference/net_to_mat.md)
 
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Boris Leroy (<leroy.boris@gmail.com>)
-
 ## Examples
 
 ``` r

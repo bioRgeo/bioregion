@@ -115,12 +115,6 @@ Associated functions:
 [nhclu_pam](https://bioRgeo.github.io/bioregion/reference/nhclu_pam.md)
 [nhclu_affprop](https://bioRgeo.github.io/bioregion/reference/nhclu_affprop.md)
 
-## Author
-
-Boris Leroy (<leroy.boris@gmail.com>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)
-
 ## Examples
 
 ``` r

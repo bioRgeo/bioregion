@@ -6,6 +6,18 @@ This is a list of changes made in the development/GitHub version of the
 package between **bioregion 1.5.0** (CRAN release 2026-10-10) and the
 next CRAN release.
 
+- New function
+  [`eval_tree()`](https://bioRgeo.github.io/bioregion/reference/eval_tree.md)
+  to evaluate the fit and the shape of a tree (output of `hclu_*()`
+  functions, `hclust` object, or any tree convertible with
+  [`stats::as.hclust()`](https://rdrr.io/r/stats/as.hclust.html)) with
+  respect to a dissimilarity matrix. Six metrics are available:
+  cophenetic correlation coefficient (`ccc`), mean squared difference
+  (`msd`), space distortion ratio (`sdr`), agglomerative coefficient
+  (`ac`), chaining coefficient (`cc`) and tree balance (`tb`). Metrics
+  are computed in C++ without building the cophenetic matrix, and only
+  the requested metrics are calculated. A per-site table can also be
+  returned (`by_sites = TRUE`).
 - Fixed a bug in `node_type` attribute in `netclu_` and
   [`site_species_subset()`](https://bioRgeo.github.io/bioregion/reference/site_species_subset.md)
   functions ([\#44](https://github.com/bioRgeo/bioregion/issues/44)).

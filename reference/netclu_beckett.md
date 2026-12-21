@@ -118,6 +118,7 @@ include both node types, `"site"` to return only site nodes, or
 
 Beckett SJ (2016) Improved community detection in weighted bipartite
 networks. *Royal Society Open Science* 3, 140536.
+[10.1098/rsos.140536](https://doi.org/10.1098/rsos.140536)
 
 ## See also
 
@@ -128,12 +129,6 @@ Associated functions:
 [netclu_infomap](https://bioRgeo.github.io/bioregion/reference/netclu_infomap.md)
 [netclu_louvain](https://bioRgeo.github.io/bioregion/reference/netclu_louvain.md)
 [netclu_oslom](https://bioRgeo.github.io/bioregion/reference/netclu_oslom.md)
-
-## Author
-
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)  
-Pierre Denelle (<pierre.denelle@gmail.com>)  
-Boris Leroy (<leroy.boris@gmail.com>)
 
 ## Examples
 

@@ -194,12 +194,6 @@ see the vignette:
 <p>Associated functions:
 <a href="bioregionalization_metrics.html">bioregionalization_metrics</a></p></div>
     </div>
-    <div class="section level2">
-    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
-    <p>Boris Leroy (<a href="mailto:leroy.boris@gmail.com">leroy.boris@gmail.com</a>) <br>
-Maxime Lenormand (<a href="mailto:maxime.lenormand@inrae.fr">maxime.lenormand@inrae.fr</a>) <br>
-Pierre Denelle (<a href="mailto:pierre.denelle@gmail.com">pierre.denelle@gmail.com</a>)</p>
-    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
@@ -225,10 +219,10 @@ Pierre Denelle (<a href="mailto:pierre.denelle@gmail.com">pierre.denelle@gmail.c
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Running the function</span></span></span>
 <span class="r-in"><span><span class="fu">compare_bioregionalizations</span><span class="op">(</span><span class="va">compare_df</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 15:09:19.591586 - Computing pairwise membership comparisons for each bioregionalization...</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 15:09:19.592581 - Comparing memberships among bioregionalizations...</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 15:09:19.593525 - Computing Rand index...</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 15:09:19.593934 - Computing Jaccard index...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 17:53:36.49296 - Computing pairwise membership comparisons for each bioregionalization...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 17:53:36.49357 - Comparing memberships among bioregionalizations...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 17:53:36.494031 - Computing Rand index...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 17:53:36.494219 - Computing Jaccard index...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Bioregionalization comparison:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  - 3 bioregionalizations compared</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  - 20 items in the clustering</span>
@@ -244,11 +238,11 @@ Pierre Denelle (<a href="mailto:pierre.denelle@gmail.com">pierre.denelle@gmail.c
 <span class="r-in"><span><span class="co"># Find out which bioregionalizations are most representative</span></span></span>
 <span class="r-in"><span><span class="fu">compare_bioregionalizations</span><span class="op">(</span><span class="va">compare_df</span>,</span></span>
 <span class="r-in"><span>                            cor_frequency <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 15:09:19.596014 - Computing pairwise membership comparisons for each bioregionalization...</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 15:09:19.596674 - Comparing memberships among bioregionalizations...</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 15:09:19.597347 - Computing Rand index...</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 15:09:19.597706 - Computing Jaccard index...</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 15:09:19.598051 - Computing the correlation between each bioregionalization and the vector of frequency of pairwise membership...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 17:53:36.495275 - Computing pairwise membership comparisons for each bioregionalization...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 17:53:36.495671 - Comparing memberships among bioregionalizations...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 17:53:36.496101 - Computing Rand index...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 17:53:36.49631 - Computing Jaccard index...</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 2026-12-21 17:53:36.496496 - Computing the correlation between each bioregionalization and the vector of frequency of pairwise membership...</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Bioregionalization comparison:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  - 3 bioregionalizations compared</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  - 20 items in the clustering</span>

@@ -119,11 +119,6 @@ with weight = 0 properly. If a weight column is specified and edges with
 weight = 0 are detected, they will be automatically removed from the
 exported network, and a warning will be issued.
 
-## Author
-
-Boris Leroy (<leroy.boris@gmail.com>)  
-Maxime Lenormand (<maxime.lenormand@inrae.fr>)
-
 ## Examples
 
 ``` r
