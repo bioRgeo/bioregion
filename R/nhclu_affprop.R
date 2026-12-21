@@ -80,8 +80,7 @@
 #' package ([apcluster][apcluster::apcluster]).
 #' 
 #' @references
-#' Frey B & Dueck D (2007) Clustering by Passing Messages Between Data Points. 
-#' \emph{Science} 315, 972-976.
+#' `r bib_refs(c("Frey2007"))`
 #' 
 #' @seealso 
 #' For more details illustrated with a practical example, 
@@ -90,11 +89,6 @@
 #' 
 #' Associated functions: 
 #' [nhclu_clara] [nhclu_clarans] [nhclu_dbscan] [nhclu_kmeans] [nhclu_affprop] 
-#'
-#' @author
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) 
 #' 
 #' @examples
 #' comat_1 <- matrix(sample(0:1000, size = 10*12, replace = TRUE,

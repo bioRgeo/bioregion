@@ -1,6 +1,6 @@
 ---
 title: "0. A note on terminology"
-author: "Maxime Lenormand, Boris Leroy and Pierre Denelle"
+author: "Maxime Lenormand and Boris Leroy"
 date: "`r Sys.Date()`"
 output: 
   html_vignette:
@@ -37,12 +37,67 @@ options(tinytex.verbose = TRUE)
 
 ```
 
-Work in progress
 
+<!--
 
+<center>
+  <img
+    src="figures/a0_objective.png"
+    width="100%"
+    alt="Overview of the package objective.">
+</center>
 
+# 1. Formatting
 
+<center>
+  <img
+    src="figures/a0_formatting.png"
+    width="100%"
+    alt="Formatting step.">
+</center>
 
+# 2. (Dis)similarity
+
+<center>
+  <img
+    src="figures/a0_dissimilarity.png"
+    width="100%"
+    alt="Dissimilarity step.">
+</center>
+
+# 3. Clustering
+
+<center>
+  <img
+    src="figures/a0_clustering_1.png"
+    width="100%"
+    alt="Clustering step (1).">
+</center>
+
+<center>
+  <img
+    src="figures/a0_clustering_2.png"
+    width="100%"
+    alt="Clustering step (2).">
+</center>
+
+# 4. Analysis
+
+<center>
+  <img
+    src="figures/a0_analysis_1.png"
+    width="100%"
+    alt="Analysis step (1).">
+</center>
+
+<center>
+  <img
+    src="figures/a0_analysis_2.png"
+    width="100%"
+    alt="Analysis step (2).">
+</center>
+
+-->
 
 
 

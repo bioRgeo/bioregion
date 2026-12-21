@@ -80,6 +80,9 @@
 #' The colored cluster object can be directly used with [map_bioregions()],
 #' which will automatically detect and apply the color scheme when present.
 #' 
+#' @references
+#' `r bib_refs(c("Nowosad2026"))`
+#' 
 #' @seealso 
 #' For more details illustrated with a practical example, 
 #' see the vignette: 
@@ -87,15 +90,6 @@
 #' 
 #' Associated functions: 
 #' [map_bioregions]
-#' 
-#' @references
-#' Color palettes from the `rcartocolor` package:
-#' Nowosad J (2018). "CARTOColors: color palettes inspired by CARTO."
-#' \url{https://github.com/Nowosad/rcartocolor}
-#' 
-#' @author
-#' Boris Leroy (\email{leroy.boris@@gmail.com}) \cr
-#' Maxime Lenormand (\email{maxime.lenormand@@inrae.fr})
 #' 
 #' @examples
 #' data(fishmat)

@@ -24,10 +24,6 @@
 #' (either sites or species) from any `bioregion.clusters` object that 
 #' includes both.
 #'
-#' @author
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com})
-#'
 #' @examples
 #' net <- data.frame(
 #'   Site = c(rep("A", 2), rep("B", 3), rep("C", 2)),

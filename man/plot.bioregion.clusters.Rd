@@ -260,7 +260,3 @@ Associated functions:
 \link{hclu_hierarclust} \link{cut_tree} \link{netclu_infomap} \link{bioregion_colors}
 \link{map_bioregions}
 }
-\author{
-Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr})
-}

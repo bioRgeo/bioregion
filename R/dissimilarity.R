@@ -63,6 +63,9 @@
 #'
 #' Euclidean computes the Euclidean distance between each pair of sites.
 #' 
+#' @references
+#' `r bib_refs(c("Baselga2012", "Baselga2013"))`
+#' 
 #' @seealso 
 #' For more details illustrated with a practical example, 
 #' see the vignette: 
@@ -70,11 +73,6 @@
 #' 
 #' Associated functions: 
 #' [similarity] [dissimilarity_to_similarity] 
-#' 
-#' @author
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com})
 #' 
 #' @examples
 #' comat <- matrix(sample(0:1000, size = 50, replace = TRUE,
@@ -87,15 +85,6 @@
 #'
 #' dissim <- dissimilarity(comat, metric = "all",
 #' formula = "1 - (b + c) / (a + b + c)")
-#' 
-#' @references
-#' Baselga A (2012) The Relationship between Species Replacement,
-#' Dissimilarity Derived from Nestedness, and Nestedness.
-#' \emph{Global Ecology and Biogeography} 21, 1223--1232.
-#' 
-#' Baselga A (2013) Separating the two components of abundance-based
-#' dissimilarity: balanced changes in abundance vs. abundance gradients.
-#' \emph{Methods in Ecology and Evolution} 4, 552--557.
 #' 
 #' @export
 dissimilarity <- function(comat, 

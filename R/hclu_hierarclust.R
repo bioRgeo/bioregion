@@ -341,7 +341,6 @@
 #' @references
 #' `r bib_refs(c("Kreft2010", "Dapporto2013", "Dapporto2015"))`
 #' 
-#' 
 #' @seealso
 #' For more details illustrated with a practical example, 
 #' see the vignette: 
@@ -349,11 +348,6 @@
 #' 
 #' Associated functions: 
 #' [cut_tree] [ihct]
-#' 
-#' @author
-#' Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) 
 #' 
 #' @examples
 #' comat <- matrix(sample(0:1000, size = 500, replace = TRUE, prob = 1/1:1001),
@@ -644,11 +638,11 @@ hclu_hierarclust <- function(dissimilarity,
       # Compute hierarchical tree
       outputs$algorithm$final.tree <- consensus_tree
       
-      evals <- tree_eval(consensus_tree,
-                         dist_mat)
+      evals <- eval_tree(consensus_tree,
+                         dist_mat,
+                         metrics = "ccc")
       
-      outputs$algorithm$final.tree.coph.cor <- evals$cophcor
-      outputs$algorithm$final.tree.msd <- evals$msd
+      outputs$algorithm$final.tree.coph.cor <- evals[1]
       
     } else {
       if(verbose){
@@ -667,9 +661,10 @@ hclu_hierarclust <- function(dissimilarity,
         trial$hierartree <- fastcluster::hclust(stats::as.dist(trial$dist_mat), 
                                                 method = method)
 
-        evals <- tree_eval(trial$hierartree, trial$dist_mat)
-        trial$cophcor <- evals$cophcor
-        trial$msd <- evals$msd
+        evals <- eval_tree(trial$hierartree, 
+                           trial$dist_mat,
+                           metrics = "ccc")
+        trial$cophcor <- evals[1]
         
         if(keep_trials != "all"){
           trial$dist_mat <- 0
@@ -717,9 +712,10 @@ hclu_hierarclust <- function(dissimilarity,
         consensus_tree <- ape::as.hclust.phylo(consensus_tree)
 
         final.tree <- consensus_tree
-        evals <- tree_eval(consensus_tree, dist_mat)
-        final.tree.metrics <- list(cophcor = evals$cophcor, 
-                                   msd = evals$msd)
+        evals <- eval_tree(consensus_tree, 
+                           dist_mat,
+                           metrics = "ccc")
+        final.tree.metrics <- list(cophcor = evals[1])
       }
       
       # keep_trials
@@ -731,7 +727,6 @@ hclu_hierarclust <- function(dissimilarity,
 
       outputs$algorithm$final.tree <- final.tree
       outputs$algorithm$final.tree.coph.cor <- final.tree.metrics$cophcor
-      outputs$algorithm$final.tree.msd <- final.tree.metrics$msd
 
     }
     if(verbose){
@@ -746,11 +741,11 @@ hclu_hierarclust <- function(dissimilarity,
                                                         method = method)
     
     
-    evals <- tree_eval(outputs$algorithm$final.tree,
-                       dist_mat)
+    evals <- eval_tree(outputs$algorithm$final.tree,
+                       dist_mat,
+                       metrics ="ccc")
     
-    outputs$algorithm$final.tree.coph.cor <- evals$cophcor
-    outputs$algorithm$final.tree.msd <- evals$msd
+    outputs$algorithm$final.tree.coph.cor <- evals[1]
     
     if(verbose){
       message(paste0("Output tree has a ",

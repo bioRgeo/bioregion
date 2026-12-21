@@ -87,9 +87,7 @@ fish_diana <- hclu_diana(fishdissim, index = "Simpson")
 
 }
 \references{
-Kaufman L & Rousseeuw PJ (2009) Finding groups in data: An introduction to
-cluster analysis. In & Sons. JW (ed.), \emph{Finding groups in data: An
-introduction to cluster analysis}.
+Kaufman L & Rousseeuw PJ (2009) \emph{Finding groups in data: An introduction to cluster analysis}. John Wiley & Sons, Hoboken, NJ. \href{https://doi.org/10.1002/9780470316801}{10.1002/9780470316801}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -98,9 +96,4 @@ see the vignette:
 
 Associated functions:
 \link{cut_tree}
-}
-\author{
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr})
 }

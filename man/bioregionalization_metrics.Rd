@@ -108,13 +108,9 @@ met
 
 }
 \references{
-Holt BG, Lessard J, Borregaard MK, Fritz SA, Araújo MB, Dimitrov D, Fabre P,
-Graham CH, Graves GR, Jønsson Ka, Nogués-Bravo D, Wang Z, Whittaker RJ,
-Fjeldså J & Rahbek C (2013) An update of Wallace's zoogeographic regions of
-the world. \emph{Science} 339, 74-78.
+Holt BG, Lessard J-P, Borregaard MK \emph{et al.} (2013) An update of Wallace’s zoogeographic regions of the world. \emph{Science} 339, 74–78. \href{https://doi.org/10.1126/science.1228282}{10.1126/science.1228282}
 
-Kreft H & Jetz W (2010) A framework for delineating biogeographical regions
-based on species distributions. \emph{Journal of Biogeography} 37, 2029-2053.
+Kreft H & Jetz W (2010) A framework for delineating biogeographical regions based on species distributions. \emph{Journal of Biogeography} 37, 2029–2053. \href{https://doi.org/10.1111/j.1365-2699.2010.02375.x}{10.1111/j.1365-2699.2010.02375.x}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -123,9 +119,4 @@ see the vignette:
 
 Associated functions:
 \link{compare_bioregionalizations} \link{find_optimal_n}
-}
-\author{
-Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com})
 }

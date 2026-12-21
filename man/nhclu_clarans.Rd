@@ -73,9 +73,7 @@ dissim <- dissimilarity(comat, metric = "all")
                    
 }
 \references{
-Schubert E & Rousseeuw PJ (2019) Faster k-Medoids Clustering: Improving the
-PAM, CLARA, and CLARANS Algorithms. \emph{Similarity Search and Applications}
-11807, 171-187.
+Schubert E & Rousseeuw PJ (2019) Faster k-medoids clustering: Improving the PAM, CLARA, and CLARANS algorithms. \emph{Similarity Search and Applications} 11807, 171–187. \href{https://doi.org/10.1007/978-3-030-32047-8_16}{10.1007/978-3-030-32047-8_16}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -84,9 +82,4 @@ see the vignette:
 
 Associated functions:
 \link{nhclu_clara} \link{nhclu_dbscan} \link{nhclu_kmeans} \link{nhclu_pam} \link{nhclu_affprop}
-}
-\author{
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr})
 }

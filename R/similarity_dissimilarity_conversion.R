@@ -41,11 +41,6 @@
 #' 
 #' Associated functions: 
 #' [dissimilarity] [similarity_to_dissimilarity]
-#'
-#' @author
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com})
 #' 
 #' @examples
 #' comat <- matrix(sample(0:1000, size = 50, replace = TRUE,

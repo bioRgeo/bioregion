@@ -79,13 +79,7 @@
 #' [netclu_infomap] [netclu_louvain] [netclu_oslom]
 #' 
 #' @references
-#' Clauset A, Newman MEJ & Moore C (2004) Finding community structure in very 
-#' large networks. \emph{Phys. Rev. E} 70, 066111.
-#'
-#' @author
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com})
+#' `r bib_refs(c("Clauset2004"))`
 #' 
 #' @examples
 #' comat <- matrix(sample(1000, 50), 5, 10)

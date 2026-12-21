@@ -88,9 +88,8 @@
 #' `"site"` to preserve only the site nodes, and `"species"` to
 #' preserve only the species nodes.
 #' 
-#' @references 
-#' Traag VA, Waltman L & Van Eck NJ (2019) From Louvain to Leiden: guaranteeing 
-#' well-connected communities. \emph{Scientific reports} 9, 5233. 
+#' @references
+#' `r bib_refs(c("Traag2019"))`
 #' 
 #' @seealso 
 #' For more details illustrated with a practical example, 
@@ -99,11 +98,6 @@
 #' 
 #' Associated functions: 
 #' [netclu_infomap] [netclu_louvain] [netclu_oslom]
-#'
-#' @author
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com})
 #' 
 #' @examples
 #' comat <- matrix(sample(1000, 50), 5, 10)

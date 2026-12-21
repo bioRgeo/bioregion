@@ -22,6 +22,7 @@ controls <- function(args = NULL, data = NULL, type = "input_net") {
               "input_net_bip_col", 
               "input_matrix",
               "input_dist",
+              "input_dist_mat",
               "input_data_frame_nhandhclu",
               "input_data_frame",
               "character",
@@ -569,7 +570,7 @@ controls <- function(args = NULL, data = NULL, type = "input_net") {
     }
   }
   
-  # Input dist ###############################################################
+  # Input dist #################################################################
   if (type == "input_dist") {
     if (!inherits(data, "dist")) {
       stop(paste0(deparse(substitute(data)), " must be a dist object."),
@@ -583,6 +584,43 @@ controls <- function(args = NULL, data = NULL, type = "input_net") {
     if (nbna > 0) {
       stop(paste0("NA(s) detected in ", 
                   paste0(deparse(substitute(data))), "."),
+           call. = FALSE)
+    }
+  }
+  
+  # Input dist_mat #############################################################
+  if (type == "input_dist_mat") {
+
+    name <- deparse(substitute(data))
+    mat <- if (inherits(data, "dist")) as.matrix(data) else data
+    
+    if (!is.matrix(mat) || !is.numeric(mat) || nrow(mat) != ncol(mat)) {
+      stop(paste0(name, " must be a square numeric matrix of dissimilarities ",
+                  "between sites, or a dist object."),
+           call. = FALSE)
+    }
+    if (nrow(mat) < 2) {
+      stop(paste0(name, " must contain at least two sites."),
+           call. = FALSE)
+    }
+    if (!is.null(rownames(mat)) && !is.null(colnames(mat)) &&
+        !identical(rownames(mat), colnames(mat))) {
+      stop(paste0("The row names and column names of ", name,
+                  " must be identical."),
+           call. = FALSE)
+    }
+    if (!is.null(rownames(mat)) && anyDuplicated(rownames(mat)) > 0) {
+      stop(paste0("The site names of ", name, " must be unique."),
+           call. = FALSE)
+    }
+    nbna <- sum(!is.finite(mat))
+    if (nbna > 0) {
+      stop(paste0("NA(s) or infinite value(s) detected in ", name, "."),
+           call. = FALSE)
+    }
+    # the sums over the pairs of sites assume a symmetric matrix
+    if (!isSymmetric(mat, check.attributes = FALSE)) {
+      stop(paste0(name, " must be symmetric."),
            call. = FALSE)
     }
   }
@@ -1223,8 +1261,6 @@ randomize_dist <- function(dist_mat){
 ################################################################################
 
 # tree_eval ####################################################################
-# Evaluation of the fit of a tree to a distance matrix
-# works (or should work) for hclust, or anything as.hclust() converts: phylo, diana...
 tree_eval <- function(tree,
                       dist_mat,
                       extra = FALSE) {
@@ -1272,10 +1308,9 @@ tree_eval <- function(tree,
   # ac: Agglomerative coefficient (Rousseeuw, 1986)
   if(extra){
     extra <- tree_eval_extra(tree, dist_mat)
+    L[["sdr"]] = extra[1]
+    L[["ac"]] = extra[2]
   }
-  L[["sdr"]] = extra[1]
-  L[["ac"]] = extra[2]
-  #L[["ccc2"]] = extra[3]
   
   # return
   return(L)
@@ -1312,10 +1347,8 @@ tree_eval_extra <- function(tree, dist_mat) {
   
   ac <- mean(1 - first_merge / max(tree$height))
   
-  # CCC check
-  #ccc2 <- stats::cor(d, cophen, method = "pearson")
-  
   c(sdr, ac)
+  
 }
 ################################################################################
 

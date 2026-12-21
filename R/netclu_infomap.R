@@ -130,9 +130,7 @@
 #' species nodes.
 #' 
 #' @references
-#' Rosvall M & Bergstrom CT (2008) Maps of random walks on complex networks 
-#' reveal community structure. \emph{Proceedings of the National Academy of 
-#' Sciences} 105, 1118-1123.
+#' `r bib_refs(c("Rosvall2008"))`
 #'
 #' @seealso 
 #' For more details illustrated with a practical example, 
@@ -141,11 +139,6 @@
 #' 
 #' Associated functions: 
 #' [netclu_greedy] [netclu_louvain] [netclu_oslom]
-#' 
-#' @author
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com})
 #'
 #' @examples
 #' comat <- matrix(sample(1000, 50), 5, 10)

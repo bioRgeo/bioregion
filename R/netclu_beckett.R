@@ -69,7 +69,6 @@
 #' using the `return_node_type` argument: `"both"` to include both node types, 
 #' `"site"` to return only site nodes, or `"species"` to return only species 
 #' nodes.
-
 #' 
 #' @seealso 
 #' For more details illustrated with a practical example, 
@@ -80,13 +79,7 @@
 #' [netclu_infomap] [netclu_louvain] [netclu_oslom]
 #' 
 #' @references
-#' Beckett SJ (2016) Improved community detection in weighted bipartite 
-#' networks. \emph{Royal Society Open Science} 3, 140536.
-#'
-#' @author
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com})
+#' `r bib_refs(c("Beckett2016"))`
 #' 
 #' @examples
 #' net <- data.frame(

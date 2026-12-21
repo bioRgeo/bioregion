@@ -58,9 +58,7 @@
 #' package ([fastclara][fastkmedoids::fastclara]).
 #' 
 #' @references
-#' Schubert E & Rousseeuw PJ (2019) Faster k-Medoids Clustering: Improving the 
-#' PAM, CLARA, and CLARANS Algorithms. \emph{Similarity Search and Applications}
-#' 11807, 171-187.
+#' `r bib_refs(c("Schubert2019"))`
 #' 
 #' @seealso 
 #' For more details illustrated with a practical example, 
@@ -69,12 +67,6 @@
 #' 
 #' Associated functions: 
 #' [nhclu_clarans] [nhclu_dbscan] [nhclu_kmeans] [nhclu_pam] [nhclu_affprop] 
-#' 
-#' @author
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) 
-#' 
 #' 
 #' @examples
 #' comat <- matrix(sample(0:1000, size = 500, replace = TRUE, prob = 1/1:1001),
@@ -87,7 +79,6 @@
 #' #clust <- nhclu_clara(dissim, index = "Simpson", n_clust = 5)
 #'                    
 #' @export
-
 nhclu_clara <- function(dissimilarity,
                         index = names(dissimilarity)[3],
                         seed = NULL,

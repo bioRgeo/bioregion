@@ -101,8 +101,7 @@ clust2 <- netclu_greedy(net_bip, bipartite = TRUE)
 
 }
 \references{
-Clauset A, Newman MEJ & Moore C (2004) Finding community structure in very
-large networks. \emph{Phys. Rev. E} 70, 066111.
+Clauset A, Newman MEJ & Moore C (2004) Finding community structure in very large networks. \emph{Phys. Rev. E} 70, 066111. \href{https://doi.org/10.1103/PhysRevE.70.066111}{10.1103/PhysRevE.70.066111}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -111,9 +110,4 @@ see the vignette:
 
 Associated functions:
 \link{netclu_infomap} \link{netclu_louvain} \link{netclu_oslom}
-}
-\author{
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com})
 }

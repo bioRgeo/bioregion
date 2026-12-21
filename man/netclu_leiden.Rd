@@ -125,8 +125,7 @@ clust2 <- netclu_leiden(net_bip, bipartite = TRUE)
 
 }
 \references{
-Traag VA, Waltman L & Van Eck NJ (2019) From Louvain to Leiden: guaranteeing
-well-connected communities. \emph{Scientific reports} 9, 5233.
+Traag VA, Waltman L & Van Eck NJ (2019) From Louvain to Leiden: Guaranteeing well-connected communities. \emph{Scientific reports} 9, 5233. \href{https://doi.org/10.1038/s41598-019-41695-z}{10.1038/s41598-019-41695-z}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -135,9 +134,4 @@ see the vignette:
 
 Associated functions:
 \link{netclu_infomap} \link{netclu_louvain} \link{netclu_oslom}
-}
-\author{
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com})
 }

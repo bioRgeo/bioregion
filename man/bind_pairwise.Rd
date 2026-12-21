@@ -55,7 +55,3 @@ see the vignette:
 Associated functions:
 \link{dissimilarity} \link{similarity} \link{as_bioregion_pairwise}
 }
-\author{
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com})
-}

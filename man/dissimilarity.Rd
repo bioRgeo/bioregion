@@ -85,13 +85,9 @@ formula = "1 - (b + c) / (a + b + c)")
 
 }
 \references{
-Baselga A (2012) The Relationship between Species Replacement,
-Dissimilarity Derived from Nestedness, and Nestedness.
-\emph{Global Ecology and Biogeography} 21, 1223--1232.
+Baselga A (2012) The relationship between species replacement, dissimilarity derived from nestedness, and nestedness. \emph{Global Ecology and Biogeography} 21, 1223–1232. \href{https://doi.org/10.1111/j.1466-8238.2011.00756.x}{10.1111/j.1466-8238.2011.00756.x}
 
-Baselga A (2013) Separating the two components of abundance-based
-dissimilarity: balanced changes in abundance vs. abundance gradients.
-\emph{Methods in Ecology and Evolution} 4, 552--557.
+Baselga A (2013) Separating the two components of abundance-based dissimilarity: Balanced changes in abundance vs. abundance gradients. \emph{Methods in Ecology and Evolution} 4, 552–557. \href{https://doi.org/10.1111/2041-210X.12029}{10.1111/2041-210X.12029}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -100,9 +96,4 @@ see the vignette:
 
 Associated functions:
 \link{similarity} \link{dissimilarity_to_similarity}
-}
-\author{
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com})
 }

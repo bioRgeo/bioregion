@@ -140,8 +140,7 @@
 #' nodes, and `"species"` to preserve only the species nodes.
 #' 
 #' @references 
-#' Blondel VD, Guillaume JL, Lambiotte R & Mech ELJS (2008) Fast unfolding of 
-#' communities in large networks. \emph{J. Stat. Mech.} 10, P10008.
+#' `r bib_refs(c("Blondel2008"))`
 #'
 #' @seealso 
 #' For more details illustrated with a practical example, 
@@ -150,11 +149,6 @@
 #' 
 #' Associated functions: 
 #' [netclu_infomap] [netclu_greedy] [netclu_oslom]
-#' 
-#' @author
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com})
 #'
 #' @examples
 #' comat <- matrix(sample(1000, 50), 5, 10)
@@ -165,7 +159,6 @@
 #' com <- netclu_louvain(net, lang = "igraph")
 #'
 #' @export
-
 netclu_louvain <- function(net,
                            weight = TRUE,
                            cut_weight = 0,

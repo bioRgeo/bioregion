@@ -87,9 +87,7 @@ clust <- nhclu_pam(dissim, n_clust = 2:15, index = "Simpson")
                    
 }
 \references{
-Kaufman L & Rousseeuw PJ (2009) Finding groups in data: An introduction to
-cluster analysis. In & Sons. JW (ed.), Finding groups in data: An
-introduction to cluster analysis.
+Kaufman L & Rousseeuw PJ (2009) \emph{Finding groups in data: An introduction to cluster analysis}. John Wiley & Sons, Hoboken, NJ. \href{https://doi.org/10.1002/9780470316801}{10.1002/9780470316801}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -98,9 +96,4 @@ see the vignette:
 
 Associated functions:
 \link{nhclu_clara} \link{nhclu_clarans} \link{nhclu_dbscan} \link{nhclu_kmeans} \link{nhclu_affprop}
-}
-\author{
-Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr})
 }

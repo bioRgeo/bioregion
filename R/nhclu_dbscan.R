@@ -73,10 +73,8 @@
 #' initially without defining `eps`, review the recommendations, and adjust 
 #' as needed based on clustering results.
 #'
-#' @author
-#' Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) 
+#' @references
+#' `r bib_refs(c("Hahsler2019"))`
 #' 
 #' @seealso 
 #' For more details illustrated with a practical example, 
@@ -98,13 +96,8 @@
 #' clust2 <- nhclu_dbscan(dissim, index = "Simpson", eps = 0.2)
 #' clust3 <- nhclu_dbscan(dissim, index = "Simpson", minPts = c(5, 10, 15, 20),
 #'      eps = c(.1, .15, .2, .25, .3))
-#'      
-#' @references
-#' Hahsler M, Piekenbrock M & Doran D (2019) Dbscan: Fast density-based 
-#' clustering with R. \emph{Journal of Statistical Software}, 91(1), 1--30.
 #'
 #' @export
-
 nhclu_dbscan <- function(dissimilarity,
                          index = names(dissimilarity)[3],
                          minPts = NULL,

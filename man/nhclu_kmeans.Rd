@@ -96,8 +96,3 @@ see the vignette:
 Associated functions:
 \link{nhclu_clara} \link{nhclu_clarans} \link{nhclu_dbscan} \link{nhclu_pam} \link{nhclu_affprop}
 }
-\author{
-Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr})
-}

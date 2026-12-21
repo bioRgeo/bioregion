@@ -68,9 +68,8 @@
 #' `"site"` to preserve only the site nodes, and `"species"` to
 #' preserve only the species nodes.
 #' 
-#' @references 
-#' Newman MEJ (2006) Finding community structure in networks using the 
-#' eigenvectors of matrices. \emph{Physical Review E} 74, 036104.
+#' @references
+#' `r bib_refs(c("Newman2006"))`
 #' 
 #' @seealso 
 #' For more details illustrated with a practical example, 
@@ -79,11 +78,6 @@
 #' 
 #' Associated functions: 
 #' [netclu_infomap] [netclu_louvain] [netclu_oslom]
-#'
-#' @author
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com})
 #' 
 #' @examples
 #' comat <- matrix(sample(1000, 50), 5, 10)

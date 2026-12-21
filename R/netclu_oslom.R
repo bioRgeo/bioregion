@@ -128,10 +128,8 @@
 #' (`_bis`) and third (`_ter`) columns indicates that no overlapping module
 #' was found for this node (i.e. non-overlapping nodes).
 #' 
-#' @references 
-#' Lancichinetti A, Radicchi F, Ramasco JJ & Fortunato S (2011) Finding 
-#' statistically significant communities in networks. \emph{PLOS ONE} 6, 
-#' e18961.
+#' @references
+#' `r bib_refs(c("Lancichinetti2011"))`
 #' 
 #' @seealso 
 #' For more details illustrated with a practical example, 
@@ -140,11 +138,6 @@
 #' 
 #' Associated functions: 
 #' [netclu_greedy] [netclu_infomap] [netclu_louvain]
-#'
-#' @author
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com})
 #'
 #' @examples
 #' comat <- matrix(sample(1000, 50), 5, 10)

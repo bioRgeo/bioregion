@@ -61,12 +61,7 @@
 #' Associated functions: 
 #' [dissimilarity] [similarity] [bind_pairwise]
 #' 
-#' @author
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com})
-#' 
 #' @examples
-#' 
 #' mat <- matrix(runif(100), 10, 10)
 #' rownames(mat) <- paste0("s",1:10)
 #' 

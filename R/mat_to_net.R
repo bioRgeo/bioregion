@@ -36,11 +36,6 @@
 #' Associated functions: 
 #' [net_to_mat]
 #'
-#' @author
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com})
-#'
 #' @examples
 #' mat <- matrix(sample(1000, 50), 5, 10)
 #' rownames(mat) <- paste0("Site", 1:5)

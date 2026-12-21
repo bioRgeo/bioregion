@@ -140,8 +140,7 @@ clust3 <- nhclu_affprop(sim, K = 2, prc = 10, bimaxit = 20, exact = FALSE)
         
 }
 \references{
-Frey B & Dueck D (2007) Clustering by Passing Messages Between Data Points.
-\emph{Science} 315, 972-976.
+Frey B & Dueck D (2007) Clustering by passing messages between data points. \emph{Science} 315, 972–976. \href{https://doi.org/10.1126/science.1136800}{10.1126/science.1136800}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -150,9 +149,4 @@ see the vignette:
 
 Associated functions:
 \link{nhclu_clara} \link{nhclu_clarans} \link{nhclu_dbscan} \link{nhclu_kmeans} \link{nhclu_affprop}
-}
-\author{
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr})
 }

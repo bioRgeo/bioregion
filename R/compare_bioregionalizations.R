@@ -103,11 +103,6 @@
 #' 
 #' Associated functions: 
 #' [bioregionalization_metrics]
-#'  
-#' @author
-#' Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com})
 #' 
 #' @examples 
 #' # We here compare three different bioregionalizations

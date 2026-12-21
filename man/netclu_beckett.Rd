@@ -99,8 +99,7 @@ com <- netclu_beckett(net)
 
 }
 \references{
-Beckett SJ (2016) Improved community detection in weighted bipartite
-networks. \emph{Royal Society Open Science} 3, 140536.
+Beckett SJ (2016) Improved community detection in weighted bipartite networks. \emph{Royal Society Open Science} 3, 140536. \href{https://doi.org/10.1098/rsos.140536}{10.1098/rsos.140536}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -109,9 +108,4 @@ see the vignette:
 
 Associated functions:
 \link{netclu_infomap} \link{netclu_louvain} \link{netclu_oslom}
-}
-\author{
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com})
 }

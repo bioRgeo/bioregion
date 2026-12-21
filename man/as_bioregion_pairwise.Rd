@@ -70,7 +70,6 @@ will be generated automatically. If \code{mat} is a named list, those names will
 be used as column names only if \code{metric_name = NULL}.
 }
 \examples{
-
 mat <- matrix(runif(100), 10, 10)
 rownames(mat) <- paste0("s",1:10)
 
@@ -87,8 +86,4 @@ see the vignette:
 
 Associated functions:
 \link{dissimilarity} \link{similarity} \link{bind_pairwise}
-}
-\author{
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com})
 }

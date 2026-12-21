@@ -177,7 +177,7 @@
 #'   (De Cáceres & Legendre 2009).
 #' - [**rho**](https://biorgeo.github.io/bioregion/articles/a5_2_summary_metrics.html#rho-occurrence): 
 #'   Standardized contribution index comparing observed vs. expected 
-#'   co-occurrence under random association (Lenormand 2019).
+#'   co-occurrence under random association (Lenormand et al. 2019).
 #' - **core_terms**: Raw counts (n, n_b, n_s, n_sb) for custom calculations.
 #' 
 #' These metrics can be found in the output slot `species_bioregions`.
@@ -246,22 +246,8 @@
 #' Strict matching between entity IDs (site and species IDs) in
 #' `bioregionalization` and in `comat` / `similarity` is required.  
 #'   
-#'   
 #' @references
-#' De Cáceres M & Legendre P (2009) Associations between species and groups of 
-#' sites: indices and statistical inference. \emph{Ecology} 90, 3566--3574.
-#'
-#' Denelle P, Violle C & Munoz F (2020) Generalist plants are more competitive 
-#' and more functionally similar to each other than specialist plants: insights 
-#' from network analyses. \emph{Journal of Biogeography} 47, 1922–-1933.
-#' 
-#' Lenormand M, Papuga G, Argagnon O, Soubeyrand M, Alleaume S & Luque S (2019)
-#' Biogeographical network analysis of plant species distribution in the 
-#' Mediterranean region. \emph{Ecology and Evolution} 9, 237--250.
-#'
-#' Rousseeuw PJ (1987) Silhouettes: A graphical aid to the interpretation and 
-#' validation of cluster analysis. \emph{Journal of Computational and Applied 
-#' Mathematics} 20, 53--65.
+#' `r bib_refs(c("Caceres2009", "Denelle2020", "Lenormand2019", "Rousseeuw1987"))`
 #'
 #' @seealso 
 #' For more details illustrated with a practical example, 
@@ -270,11 +256,6 @@
 #' 
 #' Associated functions: 
 #' [bioregion_metrics] [bioregionalization_metrics]
-#'  
-#' @author
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) 
 #' 
 #' @examples
 #' data(fishmat)

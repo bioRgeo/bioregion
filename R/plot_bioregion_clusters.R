@@ -187,11 +187,6 @@
 #' [hclu_hierarclust] [cut_tree] [netclu_infomap] [bioregion_colors]
 #' [map_bioregions]
 #'
-#' @author
-#' Boris Leroy (\email{leroy.boris@@gmail.com}) \cr
-#' Maxime Lenormand (\email{maxime.lenormand@@inrae.fr})
-
-#'
 #' @examples
 #' data(fishmat)
 #' data(fishdf)

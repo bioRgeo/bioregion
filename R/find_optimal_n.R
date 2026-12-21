@@ -88,13 +88,7 @@
 #' bioregionalization.
 #' 
 #' @references
-#' Holt BG, Lessard J, Borregaard MK, Fritz SA, Araújo MB, Dimitrov D, Fabre P, 
-#' Graham CH, Graves GR, Jønsson Ka, Nogués-Bravo D, Wang Z, Whittaker RJ, 
-#' Fjeldså J & Rahbek C (2013) An update of Wallace's zoogeographic regions of 
-#' the world. \emph{Science} 339, 74-78.
-#' 
-#' Ficetola GF, Mazel F & Thuiller W (2017) Global determinants of 
-#' zoogeographical boundaries. \emph{Nature Ecology & Evolution} 1, 0089.
+#' `r bib_refs(c("Ficetola2017", "Holt2013"))`
 #' 
 #' @seealso 
 #' For more details illustrated with a practical example, 
@@ -103,11 +97,6 @@
 #' 
 #' Associated functions: 
 #' [hclu_hierarclust]
-#' 
-#' @author
-#' Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com})
 #' 
 #' @examples
 #' comat <- matrix(sample(0:1000, size = 500, replace = TRUE, prob = 1/1:1001),

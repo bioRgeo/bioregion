@@ -102,10 +102,7 @@ clust2 <- netclu_walktrap(net_bip, bipartite = TRUE)
 
 }
 \references{
-Pons P & Latapy M (2005) Computing Communities in Large Networks
-Using Random Walks. In Yolum I, Güngör T, Gürgen F, Özturan C (eds.),
-\emph{Computer and Information Sciences - ISCIS 2005}, Lecture Notes in
-Computer Science, 284-293.
+Pons P & Latapy M (2005) Computing Communities in Large Networks Using Random Walks. In: \emph{Computer and Information Sciences - ISCIS 2005} (eds I Yolum, T Güngör, F Gürgen & C Özturan) pp. 284–293. Springer, Berlin, Heidelberg. \href{https://doi.org/10.1007/11569596_31}{10.1007/11569596_31}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -114,9 +111,4 @@ see the vignette:
 
 Associated functions:
 \link{netclu_infomap} \link{netclu_louvain} \link{netclu_oslom}
-}
-\author{
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com})
 }

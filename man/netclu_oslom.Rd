@@ -166,9 +166,7 @@ com <- netclu_oslom(net)
 
 }
 \references{
-Lancichinetti A, Radicchi F, Ramasco JJ & Fortunato S (2011) Finding
-statistically significant communities in networks. \emph{PLOS ONE} 6,
-e18961.
+Lancichinetti A, Radicchi F, Ramasco JJ & Fortunato S (2011) Finding statistically significant communities in networks. \emph{PLOS ONE} 6, e18961. \href{https://doi.org/10.1371/journal.pone.0018961}{10.1371/journal.pone.0018961}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -177,9 +175,4 @@ see the vignette:
 
 Associated functions:
 \link{netclu_greedy} \link{netclu_infomap} \link{netclu_louvain}
-}
-\author{
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com})
 }

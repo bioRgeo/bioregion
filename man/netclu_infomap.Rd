@@ -169,9 +169,7 @@ com <- netclu_infomap(net)
 
 }
 \references{
-Rosvall M & Bergstrom CT (2008) Maps of random walks on complex networks
-reveal community structure. \emph{Proceedings of the National Academy of
-Sciences} 105, 1118-1123.
+Rosvall M & Bergstrom CT (2008) Maps of random walks on complex networks reveal community structure. \emph{Proceedings of the National Academy of Sciences} 105, 1118–1123. \href{https://doi.org/10.1073/pnas.0706851105}{10.1073/pnas.0706851105}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -180,9 +178,4 @@ see the vignette:
 
 Associated functions:
 \link{netclu_greedy} \link{netclu_louvain} \link{netclu_oslom}
-}
-\author{
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com})
 }

@@ -65,11 +65,6 @@
 #' 
 #' Associated functions: 
 #' [nhclu_clara] [nhclu_clarans] [nhclu_dbscan] [nhclu_pam] [nhclu_affprop] 
-#'
-#' @author
-#' Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) 
 #' 
 #' @examples
 #' comat <- matrix(sample(0:1000, size = 500, replace = TRUE, prob = 1/1:1001),
@@ -84,7 +79,6 @@
 #' clust <- nhclu_kmeans(dissim, n_clust = 2:10, index = "Simpson")
 #'         
 #' @export
-
 nhclu_kmeans <- function(dissimilarity,
                          index = names(dissimilarity)[3],
                          seed = NULL,

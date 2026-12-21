@@ -73,9 +73,7 @@
 #' preserve only the species nodes.
 #' 
 #' @references 
-#' Raghavan UN, Albert R & Kumara S (2007) Near linear time algorithm to detect 
-#' community structures in large-scale networks. \emph{Physical Review E} 76, 
-#' 036106.
+#' `r bib_refs(c("Raghavan2007"))`
 #' 
 #' @seealso 
 #' For more details illustrated with a practical example, 
@@ -84,11 +82,6 @@
 #' 
 #' Associated functions: 
 #' [netclu_infomap] [netclu_louvain] [netclu_oslom]
-#'
-#' @author
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com})
 #' 
 #' @examples
 #' comat <- matrix(sample(1000, 50), 5, 10)

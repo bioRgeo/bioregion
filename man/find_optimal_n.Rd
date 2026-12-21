@@ -130,13 +130,9 @@ find_optimal_n(evalmet, criterion = 'increasing_step', plot = FALSE)
 
 }
 \references{
-Holt BG, Lessard J, Borregaard MK, Fritz SA, Araújo MB, Dimitrov D, Fabre P,
-Graham CH, Graves GR, Jønsson Ka, Nogués-Bravo D, Wang Z, Whittaker RJ,
-Fjeldså J & Rahbek C (2013) An update of Wallace's zoogeographic regions of
-the world. \emph{Science} 339, 74-78.
+Ficetola GF, Mazel F & Thuiller W (2017) Global determinants of zoogeographical boundaries. \emph{Nature Ecology & Evolution} 1, 0089. \href{https://doi.org/10.1038/s41559-017-0089}{10.1038/s41559-017-0089}
 
-Ficetola GF, Mazel F & Thuiller W (2017) Global determinants of
-zoogeographical boundaries. \emph{Nature Ecology & Evolution} 1, 0089.
+Holt BG, Lessard J-P, Borregaard MK \emph{et al.} (2013) An update of Wallace’s zoogeographic regions of the world. \emph{Science} 339, 74–78. \href{https://doi.org/10.1126/science.1228282}{10.1126/science.1228282}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -145,9 +141,4 @@ see the vignette:
 
 Associated functions:
 \link{hclu_hierarclust}
-}
-\author{
-Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com})
 }

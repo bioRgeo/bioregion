@@ -34,9 +34,6 @@
 #' citation style is in `vignettes/`, which is not part of the installed
 #' package).
 #'
-#' @author
-#' Boris Leroy (\email{leroy.boris@@gmail.com})
-#'
 #' @noRd
 bib_refs <- function(keys,
                      root = find.package("bioregion")) {

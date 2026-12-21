@@ -177,8 +177,7 @@ com <- netclu_louvain(net, lang = "igraph")
 
 }
 \references{
-Blondel VD, Guillaume JL, Lambiotte R & Mech ELJS (2008) Fast unfolding of
-communities in large networks. \emph{J. Stat. Mech.} 10, P10008.
+Blondel VD, Guillaume JL, Lambiotte R & Lefebvre E (2008) Fast unfolding of communities in large networks. \emph{J. Stat. Mech} 2008, P10008. \href{https://doi.org/10.1088/1742-5468/2008/10/P10008}{10.1088/1742-5468/2008/10/P10008}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -187,9 +186,4 @@ see the vignette:
 
 Associated functions:
 \link{netclu_infomap} \link{netclu_greedy} \link{netclu_oslom}
-}
-\author{
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com})
 }

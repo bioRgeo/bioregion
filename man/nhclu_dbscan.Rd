@@ -102,11 +102,10 @@ clust1 <- nhclu_dbscan(dissim, index = "Simpson")
 clust2 <- nhclu_dbscan(dissim, index = "Simpson", eps = 0.2)
 clust3 <- nhclu_dbscan(dissim, index = "Simpson", minPts = c(5, 10, 15, 20),
      eps = c(.1, .15, .2, .25, .3))
-     
+
 }
 \references{
-Hahsler M, Piekenbrock M & Doran D (2019) Dbscan: Fast density-based
-clustering with R. \emph{Journal of Statistical Software}, 91(1), 1--30.
+Hahsler M, Piekenbrock M & Doran D (2019) Dbscan: Fast density-based clustering with R. \emph{Journal of Statistical Software} 91, 1–30. \href{https://doi.org/10.18637/jss.v091.i01}{10.18637/jss.v091.i01}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -115,9 +114,4 @@ see the vignette:
 
 Associated functions:
 \link{nhclu_clara} \link{nhclu_clarans} \link{nhclu_kmeans} \link{nhclu_pam} \link{nhclu_affprop}
-}
-\author{
-Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr})
 }

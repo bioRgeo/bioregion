@@ -57,9 +57,7 @@
 #' matrices that are not based on Euclidean distances.
 #' 
 #' @references
-#' Kaufman L & Rousseeuw PJ (2009) Finding groups in data: An introduction to 
-#' cluster analysis. In & Sons. JW (ed.), Finding groups in data: An 
-#' introduction to cluster analysis.
+#' `r bib_refs(c("Kaufman2009"))`
 #'
 #' @seealso 
 #' For more details illustrated with a practical example, 
@@ -68,11 +66,6 @@
 #' 
 #' Associated functions: 
 #' [nhclu_clara] [nhclu_clarans] [nhclu_dbscan] [nhclu_kmeans] [nhclu_affprop] 
-#' 
-#' @author
-#' Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) 
 #' 
 #' @examples
 #' comat <- matrix(sample(0:1000, size = 500, replace = TRUE, prob = 1/1:1001),

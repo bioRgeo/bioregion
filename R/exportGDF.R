@@ -77,10 +77,6 @@
 #' (`NULL` invisibly). The file can be directly opened in Gephi for network 
 #' visualization and analysis.
 #'
-#' @author
-#' Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr})
-#'
 #' @examples
 #' # Create a simple network
 #' net <- data.frame(

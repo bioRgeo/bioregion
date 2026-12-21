@@ -46,14 +46,7 @@
 #' package ([fastclarans][fastkmedoids::fastclarans]).
 #' 
 #' @references 
-#' Schubert E & Rousseeuw PJ (2019) Faster k-Medoids Clustering: Improving the 
-#' PAM, CLARA, and CLARANS Algorithms. \emph{Similarity Search and Applications}
-#' 11807, 171-187.
-#' 
-#' @author
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) 
+#' `r bib_refs(c("Schubert2019"))`
 #' 
 #' @seealso 
 #' For more details illustrated with a practical example, 

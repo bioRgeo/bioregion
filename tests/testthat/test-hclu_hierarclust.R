@@ -130,7 +130,7 @@ test_that("valid output", {
                             optimal_tree_method = "best",
                             verbose = FALSE)
   expect_equal(length(clust$algorithm$trials), 30)
-  expect_equal(length(clust$algorithm$trials[[1]]), 4)
+  expect_equal(length(clust$algorithm$trials[[1]]), 3)
   
   clust <- hclu_hierarclust(dissim,
                             index = "Simpson",
@@ -141,7 +141,7 @@ test_that("valid output", {
                             optimal_tree_method = "best",
                             verbose = FALSE)
   expect_equal(length(clust$algorithm$trials), 30)
-  expect_equal(length(clust$algorithm$trials[[1]]), 2)
+  expect_equal(length(clust$algorithm$trials[[1]]), 1)
   
   clust <- hclu_hierarclust(dissim,
                             index = "Simpson",

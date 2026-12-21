@@ -197,7 +197,7 @@ Normalized ind_val accounting for bioregion size
 (De Cáceres & Legendre 2009).
 \item \href{https://biorgeo.github.io/bioregion/articles/a5_2_summary_metrics.html#rho-occurrence}{\strong{rho}}:
 Standardized contribution index comparing observed vs. expected
-co-occurrence under random association (Lenormand 2019).
+co-occurrence under random association (Lenormand et al. 2019).
 \item \strong{core_terms}: Raw counts (n, n_b, n_s, n_sb) for custom calculations.
 }
 
@@ -301,20 +301,13 @@ ind <- site_species_metrics(bioregionalization = bioregionalization,
 
 }
 \references{
-De Cáceres M & Legendre P (2009) Associations between species and groups of
-sites: indices and statistical inference. \emph{Ecology} 90, 3566--3574.
+De Cáceres M & Legendre P (2009) Associations between species and groups of sites: Indices and statistical inference. \emph{Ecology} 90, 3566–3574. \href{https://doi.org/10.1890/08-1823.1}{10.1890/08-1823.1}
 
-Denelle P, Violle C & Munoz F (2020) Generalist plants are more competitive
-and more functionally similar to each other than specialist plants: insights
-from network analyses. \emph{Journal of Biogeography} 47, 1922–-1933.
+Denelle P, Violle C & Munoz F (2020) Generalist plants are more competitive and more functionally similar to each other than specialist plants: Insights from network analyses. \emph{Journal of Biogeography} 47, 1922–1933. \href{https://doi.org/10.1111/jbi.13848}{10.1111/jbi.13848}
 
-Lenormand M, Papuga G, Argagnon O, Soubeyrand M, Alleaume S & Luque S (2019)
-Biogeographical network analysis of plant species distribution in the
-Mediterranean region. \emph{Ecology and Evolution} 9, 237--250.
+Lenormand M, Papuga G, Argagnon O, Soubeyrand M, Alleaume S & Luque S (2019) Biogeographical network analysis of plant species distribution in the Mediterranean region. \emph{Ecology and evolution} 9, 237–250. \href{https://doi.org/10.1002/ece3.4718}{10.1002/ece3.4718}
 
-Rousseeuw PJ (1987) Silhouettes: A graphical aid to the interpretation and
-validation of cluster analysis. \emph{Journal of Computational and Applied
-Mathematics} 20, 53--65.
+Rousseeuw PJ (1987) Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. \emph{Journal of Computational and Applied Mathematics} 20, 53–65. \href{https://doi.org/10.1016/0377-0427(87)90125-7}{10.1016/0377-0427(87)90125-7}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -323,9 +316,4 @@ see the vignette:
 
 Associated functions:
 \link{bioregion_metrics} \link{bioregionalization_metrics}
-}
-\author{
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com})
 }

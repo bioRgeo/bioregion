@@ -44,7 +44,3 @@ clu <- netclu_louvain(net, lang = "igraph", bipartite = TRUE)
 clu_sites <- site_species_subset(clu, node_type = "site")
 
 }
-\author{
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com})
-}

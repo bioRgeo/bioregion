@@ -161,7 +161,3 @@ exportGDF(net_df,
 }
 
 }
-\author{
-Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr})
-}

@@ -34,10 +34,6 @@
 #' Associated functions: 
 #' [dissimilarity] [similarity] [as_bioregion_pairwise]
 #' 
-#' @author
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com}) 
-#' 
 #' @examples
 #' comat <- matrix(sample(0:1000, size = 50, replace = TRUE,
 #' prob = 1 / 1:1001), 5, 10)

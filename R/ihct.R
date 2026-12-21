@@ -324,18 +324,7 @@
 #' already rebuilds the trees at every division.
 #'
 #' @references
-#' Dapporto L, Ramazzotti M, Fattorini S, Talavera G, Vila R & Dennis RLH
-#' (2013) Recluster: an unbiased clustering procedure for beta-diversity
-#' turnover. \emph{Ecography} 36, 1070--1075.
-#'
-#' Dapporto L, Ciolli G, Dennis RLH, Fox R & Shreeve TG (2015) A new procedure
-#' for extrapolating turnover regionalization at mid-small spatial scales,
-#' tested on British butterflies. \emph{Methods in Ecology and Evolution} 6,
-#' 1287--1297.
-#'
-#' Kreft H & Jetz W (2010) A framework for delineating biogeographical regions
-#' based on species distributions. \emph{Journal of Biogeography} 37,
-#' 2029--2053.
+#' `r bib_refs(c("Dapporto2013", "Dapporto2015", "Kreft2010"))`
 #'
 #' @seealso
 #' For more details illustrated with a practical example,
@@ -344,10 +333,6 @@
 #'
 #' Associated functions:
 #' [hclu_hierarclust] [cut_tree]
-#'
-#' @author
-#' Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr})
 #'
 #' @examples
 #' comat <- matrix(sample(0:1000, size = 500, replace = TRUE, prob = 1/1:1001),
@@ -392,12 +377,10 @@ ihct <- function(dist_mat,
 
   # checked here rather than where it is used, at the end of the run
   height_rule <- match.arg(height_rule)
+  
+  # Control dist_mat
   if (inherits(dist_mat, "dist")) dist_mat <- as.matrix(dist_mat)
-  if (!is.matrix(dist_mat) || !is.numeric(dist_mat) ||
-      nrow(dist_mat) != ncol(dist_mat) || nrow(dist_mat) == 0) {
-    stop("dist_mat must be a square numeric matrix of dissimilarities between ",
-         "sites, or a dist object.", call. = FALSE)
-  }
+  controls(data = dist_mat, type = "input_dist_mat")
   n <- nrow(dist_mat)
   site_names <- rownames(dist_mat)
   if (is.null(site_names)) {
@@ -408,11 +391,10 @@ ihct <- function(dist_mat,
       message("No labels detected, they have been assigned automatically.")
     }
   }
-  if (anyDuplicated(site_names) > 0) {
-    stop("The row names of dist_mat must be unique site names.", call. = FALSE)
-  }
+  
+  
   if (top_n_trees > n_runs) top_n_trees <- n_runs
-  if (n == 1) stop("At least two sites are needed to build a tree.")
+  #if (n == 1) stop("At least two sites are needed to build a tree.")
   if (length(variation_drop) != 1 || is.na(variation_drop) ||
       variation_drop < 0 || variation_drop > 1) {
     stop("variation_drop must be a single number between 0 and 1.")
@@ -883,12 +865,27 @@ divide_sites <- function(dist_mat, sites, site_names, method, n_runs,
 # `d` holds the dissimilarities in the order of the tree's own sites, unless
 # `leaf_site` says which row of `d` each site of the tree stands for, in which
 # case `d` can be the whole matrix.
+#
+# TO REMOVE #########################################################################
+# tree_fit_score <- function(tree, d, method, leaf_site = NULL) {
+#   if (method == "average") {
+#     sizes <- ihct_node_sizes(tree$merge)
+#     sum(sizes$pairs * tree$height^2)
+#   } else {
+#     tree_eval_cpp(tree$merge, tree$height, d, leaf_site)[["cophcor"]]
+#   }
+# }
+# TO REMOVE ########################################################################
+#
 tree_fit_score <- function(tree, d, method, leaf_site = NULL) {
   if (method == "average") {
     sizes <- ihct_node_sizes(tree$merge)
     sum(sizes$pairs * tree$height^2)
   } else {
-    tree_eval_cpp(tree$merge, tree$height, d, leaf_site)[["cophcor"]]
+    if (is.null(leaf_site)) leaf_site <- seq_len(nrow(tree$merge) + 1L)
+    eval_tree_cpp(tree$merge, tree$height, d, leaf_site, 
+                  c(TRUE, FALSE, FALSE, FALSE, FALSE, FALSE),
+                  FALSE)$metrics[["ccc"]]
   }
 }
 

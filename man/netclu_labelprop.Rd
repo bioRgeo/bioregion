@@ -104,9 +104,7 @@ clust2 <- netclu_labelprop(net_bip, bipartite = TRUE)
 
 }
 \references{
-Raghavan UN, Albert R & Kumara S (2007) Near linear time algorithm to detect
-community structures in large-scale networks. \emph{Physical Review E} 76,
-036106.
+Raghavan UN, Albert R & Kumara S (2007) Near linear time algorithm to detect community structures in large-scale networks. \emph{Physical Review E} 76, 036106. \href{https://doi.org/10.1103/PhysRevE.76.036106}{10.1103/PhysRevE.76.036106}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -115,9 +113,4 @@ see the vignette:
 
 Associated functions:
 \link{netclu_infomap} \link{netclu_louvain} \link{netclu_oslom}
-}
-\author{
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com})
 }

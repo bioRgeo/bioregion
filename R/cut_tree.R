@@ -84,12 +84,9 @@
 #' @note
 #' The `find_h` argument is ignored if `dynamic_tree_cut = TRUE`, 
 #' as cutting heights cannot be determined in this case.
-
 #' 
-#' @references 
-#' Langfelder P, Zhang B & Horvath S (2008) Defining clusters from a
-#' hierarchical cluster tree: the Dynamic Tree Cut package for R.
-#' \emph{BIOINFORMATICS} 24, 719-720.
+#' @references
+#' `r bib_refs(c("Langfelder2008"))` 
 #' 
 #' @seealso 
 #' For more details illustrated with a practical example, 
@@ -98,11 +95,6 @@
 #' 
 #' Associated functions: 
 #' [hclu_hierarclust]
-#'
-#' @author
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com})
 #' 
 #' @examples
 #' comat <- matrix(sample(0:1000, size = 500, replace = TRUE, prob = 1/1:1001),

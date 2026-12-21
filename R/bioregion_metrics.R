@@ -45,11 +45,6 @@
 #' 
 #' Associated functions: 
 #' [site_species_metrics] [bioregionalization_metrics]
-#'  
-#' @author
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com}) 
 #' 
 #' @examples
 #' comat <- matrix(sample(1000, 50), 5, 10)

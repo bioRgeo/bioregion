@@ -99,8 +99,7 @@ clust2 <- netclu_leadingeigen(net_bip, bipartite = TRUE)
 
 }
 \references{
-Newman MEJ (2006) Finding community structure in networks using the
-eigenvectors of matrices. \emph{Physical Review E} 74, 036104.
+Newman MEJ (2006) Finding community structure in networks using the eigenvectors of matrices. \emph{Physical Review E} 74, 036104. \href{https://doi.org/10.1103/PhysRevE.74.036104}{10.1103/PhysRevE.74.036104}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -109,9 +108,4 @@ see the vignette:
 
 Associated functions:
 \link{netclu_infomap} \link{netclu_louvain} \link{netclu_oslom}
-}
-\author{
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com})
 }

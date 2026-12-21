@@ -57,9 +57,7 @@
 #' To find an optimal number of clusters, see [bioregionalization_metrics()]
 #'
 #' @references
-#' Kaufman L & Rousseeuw PJ (2009) Finding groups in data: An introduction to 
-#' cluster analysis. In & Sons. JW (ed.), \emph{Finding groups in data: An 
-#' introduction to cluster analysis}.
+#' `r bib_refs(c("Kaufman2009"))`
 #' 
 #' @seealso
 #' For more details illustrated with a practical example, 
@@ -68,11 +66,6 @@
 #' 
 #' Associated functions: 
 #' [cut_tree]
-#'
-#' @author
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) 
 #' 
 #' @examples
 #' comat <- matrix(sample(0:1000, size = 500, replace = TRUE, prob = 1/1:1001),

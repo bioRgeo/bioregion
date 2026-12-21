@@ -133,9 +133,7 @@ map_bioregions(clust_bip_colored, fishsf)
 
 }
 \references{
-Color palettes from the \code{rcartocolor} package:
-Nowosad J (2018). "CARTOColors: color palettes inspired by CARTO."
-\url{https://github.com/Nowosad/rcartocolor}
+Nowosad J (2026) \emph{Rcartocolor: ’CARTOColors’ palettes}. \href{https://doi.org/10.32614/CRAN.package.rcartocolor}{10.32614/CRAN.package.rcartocolor}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -144,8 +142,4 @@ see the vignette:
 
 Associated functions:
 \link{map_bioregions}
-}
-\author{
-Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr})
 }

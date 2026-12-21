@@ -69,13 +69,9 @@
 #' `return_node_type` equal to `both` to keep both types of nodes,
 #' `sites` to preserve only the site nodes, and `species` to
 #' preserve only the species nodes.
-
 #' 
 #' @references 
-#' Pons P & Latapy M (2005) Computing Communities in Large Networks 
-#' Using Random Walks. In Yolum I, Güngör T, Gürgen F, Özturan C (eds.), 
-#' \emph{Computer and Information Sciences - ISCIS 2005}, Lecture Notes in 
-#' Computer Science, 284-293.
+#' `r bib_refs(c("Pons2005"))`
 #' 
 #' @seealso 
 #' For more details illustrated with a practical example, 
@@ -84,11 +80,6 @@
 #' 
 #' Associated functions: 
 #' [netclu_infomap] [netclu_louvain] [netclu_oslom]
-#'
-#' @author
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Boris Leroy (\email{leroy.boris@gmail.com})
 #' 
 #' @examples
 #' comat <- matrix(sample(1000, 50), 5, 10)

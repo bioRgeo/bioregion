@@ -79,9 +79,8 @@
 #' steepness of the reachability plot (see
 #' [optics][dbscan::optics]).
 #'
-#' @references 
-#' Hahsler M, Piekenbrock M & Doran D (2019) Dbscan: Fast density-based 
-#' clustering with R. \emph{Journal of Statistical Software} 91, 1--30. 
+#' @references
+#' `r bib_refs(c("Hahsler2019"))`
 #' 
 #' @seealso 
 #' For more details illustrated with a practical example, 
@@ -90,11 +89,6 @@
 #' 
 #' Associated functions: 
 #' [nhclu_dbscan] 
-#' 
-#' @author
-#' Boris Leroy (\email{leroy.boris@gmail.com}) \cr
-#' Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-#' Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) 
 #' 
 #' @examples
 #' dissim <- dissimilarity(fishmat, metric = "all")

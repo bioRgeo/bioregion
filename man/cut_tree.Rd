@@ -132,9 +132,7 @@ cluster_dynamic <- cut_tree(tree1, dynamic_tree_cut = TRUE,
 
 }
 \references{
-Langfelder P, Zhang B & Horvath S (2008) Defining clusters from a
-hierarchical cluster tree: the Dynamic Tree Cut package for R.
-\emph{BIOINFORMATICS} 24, 719-720.
+Langfelder P, Zhang B & Horvath S (2008) Defining clusters from a hierarchical cluster tree: The Dynamic Tree Cut package for R. \emph{Bioinformatics} 24, 719–720. \href{https://doi.org/10.1093/bioinformatics/btm563}{10.1093/bioinformatics/btm563}
 }
 \seealso{
 For more details illustrated with a practical example,
@@ -143,9 +141,4 @@ see the vignette:
 
 Associated functions:
 \link{hclu_hierarclust}
-}
-\author{
-Pierre Denelle (\email{pierre.denelle@gmail.com}) \cr
-Maxime Lenormand (\email{maxime.lenormand@inrae.fr}) \cr
-Boris Leroy (\email{leroy.boris@gmail.com})
 }
