@@ -5,7 +5,7 @@ Evaluate the fit of a tree to a dissimilarity matrix
 ## Usage
 
 ``` r
-eval_tree(tree, dist_mat, metrics = "ccc", by_sites = FALSE)
+eval_tree(tree, dist_mat, metrics = "all", by_sites = FALSE)
 ```
 
 ## Arguments
@@ -47,7 +47,9 @@ dissimilarities it was built from, or how it is shaped. They are
 computed in C++ directly from the `merge` and `height` elements of the
 tree, without ever building the cophenetic matrix, and only the
 requested metrics are calculated. This implementation was inspired by
-the descriptors of the mdendro package (Fernández & Gómez 2025).
+the descriptors of the
+[mdendro](https://cran.r-project.org/package=mdendro) package (Fernández
+& Gómez 2025).
 
 **Fit to the dissimilarities**
 
@@ -157,14 +159,38 @@ dist_mat <- net_to_mat(dissim[, 1:3],
                        symmetrical = TRUE)
 
 tree <- hclu_hierarclust(dissim, 
-                         n_clust = 5)                       
-#> Building the iterative hierarchical consensus tree... Note that this process can take time especially if you have a lot of sites.
-#> 
-#> Final tree has a 0.5544 cophenetic correlation coefficient with the initial dissimilarity matrix
-#> Determining the cut height to reach 5 groups...
-#> --> 0.0925829725829726
+                         n_clust = 5,
+                         verbose = FALSE)                       
                        
-eval_tree(tree, dist_mat, metrics = c("ccc"))
-#>       ccc 
-#> 0.5543893 
+eval_tree(tree, 
+          dist_mat, 
+          metrics = "all",
+          by_sites = TRUE)
+#> $metrics
+#>         ccc         msd         sdr          ac          cc          tb 
+#> 0.554389253 0.002436208 0.468421053 0.739059159 0.526315789 0.768504771 
+#> 
+#> $sites
+#>     sites       ccc first_merge
+#> 1   Site1 0.4890435  0.00000000
+#> 2  Site10 0.6331504  0.04761905
+#> 3  Site11 0.8177763  0.00000000
+#> 4  Site12 0.2757093  0.05000000
+#> 5  Site13 0.7742756  0.02173913
+#> 6  Site14 0.2953936  0.09468975
+#> 7  Site15 0.7166273  0.00000000
+#> 8  Site16        NA  0.13011696
+#> 9  Site17 0.7230233  0.02380952
+#> 10 Site18 0.5306293  0.00000000
+#> 11 Site19 0.8705185  0.00000000
+#> 12  Site2 0.8705185  0.00000000
+#> 13 Site20 0.4623222  0.10729167
+#> 14  Site3 0.6865144  0.04882155
+#> 15  Site4 0.8238634  0.00000000
+#> 16  Site5 0.6952875  0.09047619
+#> 17  Site6 0.2978863  0.00000000
+#> 18  Site7 0.2938769  0.05000000
+#> 19  Site8 0.7449888  0.01449275
+#> 20  Site9 0.6638492  0.00000000
+#> 
 ```

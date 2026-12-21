@@ -535,23 +535,23 @@ matrix,</p>
 <p>we proceed with a comparison of their computation times.</p>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">comp_j</span></span></code></pre></div>
-<pre><code><span><span class="co">## Unit: microseconds</span></span>
-<span><span class="co">##            expr        min         lq        mean      median         uq</span></span>
-<span><span class="co">##      adespatial 318118.103 323169.730 326004.1087 326687.7920 329293.125</span></span>
-<span><span class="co">##        betapart    952.959    982.944   1122.3154   1136.4700   1191.928</span></span>
-<span><span class="co">##       bioregion   5877.216   7187.491   7889.1495   7523.6755   9283.125</span></span>
-<span><span class="co">##    ecodist_dist  90739.989  93821.080 107073.8787 103423.3235 120751.406</span></span>
-<span><span class="co">##  ecodist_bcdist   2184.357   2264.888   2353.5593   2344.8270   2426.670</span></span>
-<span><span class="co">##       vegan_veg    872.608    927.180   1040.1810   1035.4030   1111.818</span></span>
-<span><span class="co">##    vegan_design    600.211    707.532    743.5834    738.8535    810.015</span></span>
+<pre><code><span><span class="co">## Unit: milliseconds</span></span>
+<span><span class="co">##            expr        min         lq       mean     median         uq</span></span>
+<span><span class="co">##      adespatial 286.221940 287.138071 291.012100 289.556870 293.988085</span></span>
+<span><span class="co">##        betapart   1.571927   1.651605   1.745466   1.714548   1.790754</span></span>
+<span><span class="co">##       bioregion  12.890887  13.149269  13.840031  13.864555  14.455158</span></span>
+<span><span class="co">##    ecodist_dist 137.860183 156.989100 161.142843 164.233361 165.802963</span></span>
+<span><span class="co">##  ecodist_bcdist   3.490519   3.553797   3.571119   3.580071   3.596588</span></span>
+<span><span class="co">##       vegan_veg   1.227252   1.300539   1.844698   2.112481   2.141620</span></span>
+<span><span class="co">##    vegan_design   1.102509   1.140961   1.193192   1.157667   1.206503</span></span>
 <span><span class="co">##         max neval</span></span>
-<span><span class="co">##  332271.412    10</span></span>
-<span><span class="co">##    1421.282    10</span></span>
-<span><span class="co">##    9884.967    10</span></span>
-<span><span class="co">##  127500.709    10</span></span>
-<span><span class="co">##    2540.891    10</span></span>
-<span><span class="co">##    1283.405    10</span></span>
-<span><span class="co">##     900.360    10</span></span></code></pre>
+<span><span class="co">##  300.719658    10</span></span>
+<span><span class="co">##    2.151268    10</span></span>
+<span><span class="co">##   14.861036    10</span></span>
+<span><span class="co">##  177.164322    10</span></span>
+<span><span class="co">##    3.621734    10</span></span>
+<span><span class="co">##    2.168771    10</span></span>
+<span><span class="co">##    1.496424    10</span></span></code></pre>
 <p>On this very small example, the functions from <a href="https://cran.r-project.org/package=vegan" class="external-link">vegan</a> outperform the
 others in terms of computation time. They are followed by
 <code>bcdist</code> and <code>beta.pair</code>. Our
@@ -636,23 +636,23 @@ dissimilarity matrix,</p>
 <p>we proceed with a comparison of their computation times.</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">comp_bc</span></span></code></pre></div>
-<pre><code><span><span class="co">## Unit: microseconds</span></span>
-<span><span class="co">##            expr        min         lq        mean      median         uq</span></span>
-<span><span class="co">##      adespatial 325719.315 328365.224 343556.1806 340991.6025 358834.597</span></span>
-<span><span class="co">##        betapart 178935.070 181990.113 190680.7666 190942.7965 194302.612</span></span>
-<span><span class="co">##       bioregion   5859.549   5962.794   6305.7495   6336.6150   6476.455</span></span>
-<span><span class="co">##    ecodist_dist  69899.538  70676.214 116141.6650  82600.1640 100643.614</span></span>
-<span><span class="co">##  ecodist_bcdist   4144.457   4164.978   4275.8186   4315.4475   4337.155</span></span>
-<span><span class="co">##       vegan_veg    874.903    908.583    927.2380    933.4055    945.318</span></span>
-<span><span class="co">##    vegan_design    693.791    753.490    825.7446    852.1680    870.566</span></span>
+<pre><code><span><span class="co">## Unit: milliseconds</span></span>
+<span><span class="co">##            expr        min         lq       mean     median         uq</span></span>
+<span><span class="co">##      adespatial 288.470871 289.777852 295.593597 296.315061 299.732104</span></span>
+<span><span class="co">##        betapart 311.938491 325.802274 335.739131 331.324439 351.607502</span></span>
+<span><span class="co">##       bioregion   8.936491   9.277628   9.960455   9.405362   9.705026</span></span>
+<span><span class="co">##    ecodist_dist  97.477961 100.159178 153.114726 135.537325 143.413015</span></span>
+<span><span class="co">##  ecodist_bcdist   6.059327   6.100173   6.234877   6.236163   6.379224</span></span>
+<span><span class="co">##       vegan_veg   1.214608   1.276163   1.611541   1.318763   2.118727</span></span>
+<span><span class="co">##    vegan_design   1.288627   1.325175   1.459072   1.421676   1.641626</span></span>
 <span><span class="co">##         max neval</span></span>
-<span><span class="co">##  367326.084    10</span></span>
-<span><span class="co">##  207870.192    10</span></span>
-<span><span class="co">##    6992.198    10</span></span>
-<span><span class="co">##  412358.422    10</span></span>
-<span><span class="co">##    4398.217    10</span></span>
-<span><span class="co">##     969.504    10</span></span>
-<span><span class="co">##     940.661    10</span></span></code></pre>
+<span><span class="co">##  305.163327    10</span></span>
+<span><span class="co">##  353.610212    10</span></span>
+<span><span class="co">##   12.446718    10</span></span>
+<span><span class="co">##  404.824266    10</span></span>
+<span><span class="co">##    6.402939    10</span></span>
+<span><span class="co">##    2.132022    10</span></span>
+<span><span class="co">##    1.659189    10</span></span></code></pre>
 <p>The functions from <a href="https://cran.r-project.org/package=vegan" class="external-link">vegan</a> continue to
 outperform the others. They are again followed by <code>bcdist</code>,
 while our <code>dissimilarity</code> function remains slightly slower.

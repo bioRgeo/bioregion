@@ -71,7 +71,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">eval_tree</span><span class="op">(</span><span class="va">tree</span>, <span class="va">dist_mat</span>, metrics <span class="op">=</span> <span class="st">"ccc"</span>, by_sites <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">eval_tree</span><span class="op">(</span><span class="va">tree</span>, <span class="va">dist_mat</span>, metrics <span class="op">=</span> <span class="st">"all"</span>, by_sites <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -113,7 +113,8 @@ dissimilarities it was built from, or how it is shaped. They are
 computed in C++ directly from the <code>merge</code> and <code>height</code> elements of the tree,
 without ever building the cophenetic matrix, and only the requested metrics
 are calculated. This implementation was inspired by the descriptors of
-the <span class="pkg">mdendro</span> package (Fernández &amp; Gómez 2025).</p>
+the <a href="https://cran.r-project.org/package=mdendro" class="external-link">mdendro</a> package
+(Fernández &amp; Gómez 2025).</p>
 <p><strong>Fit to the dissimilarities</strong></p><ul><li><p><code>ccc</code>: cophenetic correlation coefficient (Sokal &amp; Rohlf 1962), the
 Pearson correlation between the dissimilarities and the cophenetic
 distances (the height at which two sites are first joined). It ranges from
@@ -183,16 +184,40 @@ for sites whose cophenetic distances are all equal.</p>
 <span class="r-in"><span>                       symmetrical <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">tree</span> <span class="op">&lt;-</span> <span class="fu"><a href="hclu_hierarclust.html">hclu_hierarclust</a></span><span class="op">(</span><span class="va">dissim</span>, </span></span>
-<span class="r-in"><span>                         n_clust <span class="op">=</span> <span class="fl">5</span><span class="op">)</span>                       </span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Building the iterative hierarchical consensus tree... Note that this process can take time especially if you have a lot of sites.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Final tree has a 0.5544 cophenetic correlation coefficient with the initial dissimilarity matrix</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Determining the cut height to reach 5 groups...</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> --&gt; 0.0925829725829726</span>
+<span class="r-in"><span>                         n_clust <span class="op">=</span> <span class="fl">5</span>,</span></span>
+<span class="r-in"><span>                         verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>                       </span></span>
 <span class="r-in"><span>                       </span></span>
-<span class="r-in"><span><span class="fu">eval_tree</span><span class="op">(</span><span class="va">tree</span>, <span class="va">dist_mat</span>, metrics <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ccc"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       ccc </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.5543893 </span>
+<span class="r-in"><span><span class="fu">eval_tree</span><span class="op">(</span><span class="va">tree</span>, </span></span>
+<span class="r-in"><span>          <span class="va">dist_mat</span>, </span></span>
+<span class="r-in"><span>          metrics <span class="op">=</span> <span class="st">"all"</span>,</span></span>
+<span class="r-in"><span>          by_sites <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $metrics</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         ccc         msd         sdr          ac          cc          tb </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.554389253 0.002436208 0.468421053 0.739059159 0.526315789 0.768504771 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $sites</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     sites       ccc first_merge</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   Site1 0.4890435  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  Site10 0.6331504  0.04761905</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  Site11 0.8177763  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  Site12 0.2757093  0.05000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  Site13 0.7742756  0.02173913</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  Site14 0.2953936  0.09468975</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  Site15 0.7166273  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  Site16        NA  0.13011696</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  Site17 0.7230233  0.02380952</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 Site18 0.5306293  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 Site19 0.8705185  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  Site2 0.8705185  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 Site20 0.4623222  0.10729167</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14  Site3 0.6865144  0.04882155</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15  Site4 0.8238634  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16  Site5 0.6952875  0.09047619</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17  Site6 0.2978863  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18  Site7 0.2938769  0.05000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19  Site8 0.7449888  0.01449275</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20  Site9 0.6638492  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
