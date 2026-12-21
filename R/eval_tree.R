@@ -24,7 +24,8 @@
 #' computed in C++ directly from the `merge` and `height` elements of the tree,
 #' without ever building the cophenetic matrix, and only the requested metrics
 #' are calculated. This implementation was inspired by the descriptors of
-#' the \pkg{mdendro} package (Fernández & Gómez 2025).
+#' the [mdendro](https://cran.r-project.org/package=mdendro) package 
+#' (Fernández & Gómez 2025).
 #'
 #' **Fit to the dissimilarities**
 #' \itemize{
@@ -95,14 +96,18 @@
 #'                        symmetrical = TRUE)
 #' 
 #' tree <- hclu_hierarclust(dissim, 
-#'                          n_clust = 5)                       
+#'                          n_clust = 5,
+#'                          verbose = FALSE)                       
 #'                        
-#' eval_tree(tree, dist_mat, metrics = c("ccc"))
+#' eval_tree(tree, 
+#'           dist_mat, 
+#'           metrics = "all",
+#'           by_sites = TRUE)
 #' 
 #' @export
 eval_tree <- function(tree,
                       dist_mat, 
-                      metrics = "ccc", 
+                      metrics = "all", 
                       by_sites = FALSE) {
   
   # Control tree

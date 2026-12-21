@@ -4,7 +4,7 @@
 \alias{eval_tree}
 \title{Evaluate the fit of a tree to a dissimilarity matrix}
 \usage{
-eval_tree(tree, dist_mat, metrics = "ccc", by_sites = FALSE)
+eval_tree(tree, dist_mat, metrics = "all", by_sites = FALSE)
 }
 \arguments{
 \item{tree}{An output of the \verb{hclu_*()} functions or an \code{hclust} object.}
@@ -35,7 +35,8 @@ dissimilarities it was built from, or how it is shaped. They are
 computed in C++ directly from the \code{merge} and \code{height} elements of the tree,
 without ever building the cophenetic matrix, and only the requested metrics
 are calculated. This implementation was inspired by the descriptors of
-the \pkg{mdendro} package (Fernández & Gómez 2025).
+the \href{https://cran.r-project.org/package=mdendro}{mdendro} package
+(Fernández & Gómez 2025).
 
 \strong{Fit to the dissimilarities}
 \itemize{
@@ -99,9 +100,13 @@ dist_mat <- net_to_mat(dissim[, 1:3],
                        symmetrical = TRUE)
 
 tree <- hclu_hierarclust(dissim, 
-                         n_clust = 5)                       
+                         n_clust = 5,
+                         verbose = FALSE)                       
                        
-eval_tree(tree, dist_mat, metrics = c("ccc"))
+eval_tree(tree, 
+          dist_mat, 
+          metrics = "all",
+          by_sites = TRUE)
 
 }
 \references{
