@@ -13,7 +13,7 @@
 #'  [similarity_to_dissimilarity()], or a `dist` object. 
 #'  If a `data.frame` is used, the first two columns represent pairs of sites 
 #'  (or any pair of nodes), and the subsequent column(s) contain the 
-#'  dissimilarity indices. 
+#'  dissimilarity indices.
 #' 
 #' @param index The name or number of the dissimilarity column to use. By 
 #' default, the third column name of `dissimilarity` is used.
