@@ -24,6 +24,7 @@ hclu_hierarclust(
   ihct_variation_drop = 0.2,
   ihct_sites_drop = 10,
   ihct_height_rule = "least_squares",
+  ihct_tie_block_resolution = TRUE,
   ihct_n_workers = 1,
   verbose = TRUE
 )
@@ -127,6 +128,14 @@ division it contains. With \code{"least_squares"} (default) the heights are move
 as little as possible, which fits the dissimilarities better; with
 \code{"max_child"} each division is raised to the highest division it contains,
 as in bioregion 1.4.0 and earlier. See Details.}
+
+\item{ihct_tie_block_resolution}{A \code{boolean} (\code{TRUE} by default) deciding what
+happens to a group of sites whose dissimilarities are all equal,
+where the randomization has nothing left to choose between. With
+\code{TRUE} such a group is resolved directly at that value, which saves its
+\code{n_runs} trees and costs nothing in fit; with \code{FALSE} it is divided from
+randomized trees like any other group. Only used with \code{method} set to
+\code{"single"}, \code{"complete"}, \code{"average"} or \code{"mcquitty"}. See Details.}
 
 \item{ihct_n_workers}{An \code{integer} of 1 or more (applicable only if
 \code{optimal_tree_method = "ihct"}) indicating how many

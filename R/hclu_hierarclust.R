@@ -107,6 +107,14 @@
 #' as little as possible, which fits the dissimilarities better; with
 #' `"max_child"` each division is raised to the highest division it contains,
 #' as in bioregion 1.4.0 and earlier. See Details.
+#' 
+#' @param ihct_tie_block_resolution A `boolean` (`TRUE` by default) deciding what
+#' happens to a group of sites whose dissimilarities are all equal,
+#' where the randomization has nothing left to choose between. With
+#' `TRUE` such a group is resolved directly at that value, which saves its
+#' `n_runs` trees and costs nothing in fit; with `FALSE` it is divided from
+#' randomized trees like any other group. Only used with `method` set to
+#' `"single"`, `"complete"`, `"average"` or `"mcquitty"`. See Details.
 #'
 #' @param ihct_n_workers An `integer` of 1 or more (applicable only if
 #' `optimal_tree_method = "ihct"`) indicating how many
@@ -401,6 +409,7 @@ hclu_hierarclust <- function(dissimilarity,
                              ihct_variation_drop = 0.2,
                              ihct_sites_drop = 10,
                              ihct_height_rule = "least_squares",
+                             ihct_tie_block_resolution = TRUE,
                              ihct_n_workers = 1,
                              verbose = TRUE){
   
@@ -461,6 +470,7 @@ hclu_hierarclust <- function(dissimilarity,
   }
   controls(args = n_runs, data = NULL, type = "strict_positive_integer")
   controls(args = ihct_top_n_trees, data = NULL, type = "strict_positive_integer")
+  controls(args = ihct_tie_block_resolution, data = NULL, type = "boolean")
   controls(args = ihct_n_workers, data = NULL, type = "strict_positive_integer")
   controls(args = ihct_variation_drop, data = NULL, type = "positive_numeric")
   if(ihct_variation_drop > 1) {
@@ -560,6 +570,7 @@ hclu_hierarclust <- function(dissimilarity,
                        ihct_top_n_trees = ihct_top_n_trees,
                        ihct_variation_drop = ihct_variation_drop,
                        ihct_sites_drop = ihct_sites_drop,
+                       ihct_tie_block_resolution = ihct_tie_block_resolution,
                        ihct_height_rule = ihct_height_rule,
                        verbose = verbose)
   
@@ -627,6 +638,7 @@ hclu_hierarclust <- function(dissimilarity,
                              variation_drop = ihct_variation_drop,
                              sites_drop = ihct_sites_drop,
                              height_rule = ihct_height_rule,
+                             tie_block_resolution = ihct_tie_block_resolution,
                              n_workers = ihct_n_workers,
                              verbose = verbose)
       
