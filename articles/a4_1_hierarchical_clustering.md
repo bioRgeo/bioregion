@@ -490,27 +490,28 @@ str(tree1)
 ```
 
     ##  $ name        : chr "hclu_hierarclust"
-    ##  $ args        :List of 20
-    ##   ..$ index              : chr "Simpson"
-    ##   ..$ method             : chr "average"
-    ##   ..$ randomize          : logi TRUE
-    ##   ..$ seed               : NULL
-    ##   ..$ n_runs             : num 100
-    ##   ..$ optimal_tree_method: chr "ihct"
-    ##   ..$ keep_trials        : chr "no"
-    ##   ..$ n_clust            : NULL
-    ##   ..$ cut_height         : num [1:3] 0.4 0.5 0.6
-    ##   ..$ find_h             : logi TRUE
-    ##   ..$ h_max              : num 1
-    ##   ..$ h_min              : num 0
-    ##   ..$ consensus_p        : num 0.5
-    ##   ..$ show_hierarchy     : logi FALSE
-    ##   ..$ ihct_top_n_trees   : num 2
-    ##   ..$ ihct_variation_drop: num 0.2
-    ##   ..$ ihct_sites_drop    : num 10
-    ##   ..$ ihct_height_rule   : chr "least_squares"
-    ##   ..$ verbose            : logi TRUE
-    ##   ..$ dynamic_tree_cut   : logi FALSE
+    ##  $ args        :List of 21
+    ##   ..$ index                    : chr "Simpson"
+    ##   ..$ method                   : chr "average"
+    ##   ..$ randomize                : logi TRUE
+    ##   ..$ seed                     : NULL
+    ##   ..$ n_runs                   : num 100
+    ##   ..$ optimal_tree_method      : chr "ihct"
+    ##   ..$ keep_trials              : chr "no"
+    ##   ..$ n_clust                  : NULL
+    ##   ..$ cut_height               : num [1:3] 0.4 0.5 0.6
+    ##   ..$ find_h                   : logi TRUE
+    ##   ..$ h_max                    : num 1
+    ##   ..$ h_min                    : num 0
+    ##   ..$ consensus_p              : num 0.5
+    ##   ..$ show_hierarchy           : logi FALSE
+    ##   ..$ ihct_top_n_trees         : num 2
+    ##   ..$ ihct_variation_drop      : num 0.2
+    ##   ..$ ihct_sites_drop          : num 10
+    ##   ..$ ihct_tie_block_resolution: logi TRUE
+    ##   ..$ ihct_height_rule         : chr "least_squares"
+    ##   ..$ verbose                  : logi TRUE
+    ##   ..$ dynamic_tree_cut         : logi FALSE
     ##  $ inputs      :List of 9
     ##   ..$ bipartite      : logi FALSE
     ##   ..$ weight         : logi TRUE

@@ -112,6 +112,7 @@ or by running <code>similarity</code> followed by <code>similarity_to_dissimilar
 <span>  ihct_variation_drop <span class="op">=</span> <span class="fl">0.2</span>,</span>
 <span>  ihct_sites_drop <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  ihct_height_rule <span class="op">=</span> <span class="st">"least_squares"</span>,</span>
+<span>  ihct_tie_block_resolution <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  ihct_n_workers <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -256,6 +257,16 @@ division it contains. With <code>"least_squares"</code> (default) the heights ar
 as little as possible, which fits the dissimilarities better; with
 <code>"max_child"</code> each division is raised to the highest division it contains,
 as in bioregion 1.4.0 and earlier. See Details.</p></dd>
+
+
+<dt id="arg-ihct-tie-block-resolution">ihct_tie_block_resolution<a class="anchor" aria-label="anchor" href="#arg-ihct-tie-block-resolution"></a></dt>
+<dd><p>A <code>boolean</code> (<code>TRUE</code> by default) deciding what
+happens to a group of sites whose dissimilarities are all equal,
+where the randomization has nothing left to choose between. With
+<code>TRUE</code> such a group is resolved directly at that value, which saves its
+<code>n_runs</code> trees and costs nothing in fit; with <code>FALSE</code> it is divided from
+randomized trees like any other group. Only used with <code>method</code> set to
+<code>"single"</code>, <code>"complete"</code>, <code>"average"</code> or <code>"mcquitty"</code>. See Details.</p></dd>
 
 
 <dt id="arg-ihct-n-workers">ihct_n_workers<a class="anchor" aria-label="anchor" href="#arg-ihct-n-workers"></a></dt>
@@ -498,27 +509,28 @@ see the vignette:
 <span class="r-plt img"><img src="hclu_hierarclust-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">tree1</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  $ name        : chr "hclu_hierarclust"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  $ args        :List of 20</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ index              : chr "Simpson"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ method             : chr "average"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ randomize          : logi TRUE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ seed               : NULL</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ n_runs             : num 100</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ optimal_tree_method: chr "ihct"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ keep_trials        : chr "no"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ n_clust            : num 5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ cut_height         : NULL</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ find_h             : logi TRUE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ h_max              : num 1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ h_min              : num 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ consensus_p        : num 0.5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ show_hierarchy     : logi FALSE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ ihct_top_n_trees   : num 2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ ihct_variation_drop: num 0.2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ ihct_sites_drop    : num 10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ ihct_height_rule   : chr "least_squares"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ verbose            : logi TRUE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ dynamic_tree_cut   : logi FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  $ args        :List of 21</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ index                    : chr "Simpson"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ method                   : chr "average"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ randomize                : logi TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ seed                     : NULL</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ n_runs                   : num 100</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ optimal_tree_method      : chr "ihct"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ keep_trials              : chr "no"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ n_clust                  : num 5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ cut_height               : NULL</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ find_h                   : logi TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ h_max                    : num 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ h_min                    : num 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ consensus_p              : num 0.5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ show_hierarchy           : logi FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ ihct_top_n_trees         : num 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ ihct_variation_drop      : num 0.2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ ihct_sites_drop          : num 10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ ihct_tie_block_resolution: logi TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ ihct_height_rule         : chr "least_squares"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ verbose                  : logi TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ dynamic_tree_cut         : logi FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  $ inputs      :List of 9</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ bipartite      : logi FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ..$ weight         : logi TRUE</span>

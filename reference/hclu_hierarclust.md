@@ -33,6 +33,7 @@ hclu_hierarclust(
   ihct_variation_drop = 0.2,
   ihct_sites_drop = 10,
   ihct_height_rule = "least_squares",
+  ihct_tie_block_resolution = TRUE,
   ihct_n_workers = 1,
   verbose = TRUE
 )
@@ -180,6 +181,16 @@ hclu_hierarclust(
   little as possible, which fits the dissimilarities better; with
   `"max_child"` each division is raised to the highest division it
   contains, as in bioregion 1.4.0 and earlier. See Details.
+
+- ihct_tie_block_resolution:
+
+  A `boolean` (`TRUE` by default) deciding what happens to a group of
+  sites whose dissimilarities are all equal, where the randomization has
+  nothing left to choose between. With `TRUE` such a group is resolved
+  directly at that value, which saves its `n_runs` trees and costs
+  nothing in fit; with `FALSE` it is divided from randomized trees like
+  any other group. Only used with `method` set to `"single"`,
+  `"complete"`, `"average"` or `"mcquitty"`. See Details.
 
 - ihct_n_workers:
 
@@ -477,27 +488,28 @@ plot(tree1)
 
 str(tree1)
 #>  $ name        : chr "hclu_hierarclust"
-#>  $ args        :List of 20
-#>   ..$ index              : chr "Simpson"
-#>   ..$ method             : chr "average"
-#>   ..$ randomize          : logi TRUE
-#>   ..$ seed               : NULL
-#>   ..$ n_runs             : num 100
-#>   ..$ optimal_tree_method: chr "ihct"
-#>   ..$ keep_trials        : chr "no"
-#>   ..$ n_clust            : num 5
-#>   ..$ cut_height         : NULL
-#>   ..$ find_h             : logi TRUE
-#>   ..$ h_max              : num 1
-#>   ..$ h_min              : num 0
-#>   ..$ consensus_p        : num 0.5
-#>   ..$ show_hierarchy     : logi FALSE
-#>   ..$ ihct_top_n_trees   : num 2
-#>   ..$ ihct_variation_drop: num 0.2
-#>   ..$ ihct_sites_drop    : num 10
-#>   ..$ ihct_height_rule   : chr "least_squares"
-#>   ..$ verbose            : logi TRUE
-#>   ..$ dynamic_tree_cut   : logi FALSE
+#>  $ args        :List of 21
+#>   ..$ index                    : chr "Simpson"
+#>   ..$ method                   : chr "average"
+#>   ..$ randomize                : logi TRUE
+#>   ..$ seed                     : NULL
+#>   ..$ n_runs                   : num 100
+#>   ..$ optimal_tree_method      : chr "ihct"
+#>   ..$ keep_trials              : chr "no"
+#>   ..$ n_clust                  : num 5
+#>   ..$ cut_height               : NULL
+#>   ..$ find_h                   : logi TRUE
+#>   ..$ h_max                    : num 1
+#>   ..$ h_min                    : num 0
+#>   ..$ consensus_p              : num 0.5
+#>   ..$ show_hierarchy           : logi FALSE
+#>   ..$ ihct_top_n_trees         : num 2
+#>   ..$ ihct_variation_drop      : num 0.2
+#>   ..$ ihct_sites_drop          : num 10
+#>   ..$ ihct_tie_block_resolution: logi TRUE
+#>   ..$ ihct_height_rule         : chr "least_squares"
+#>   ..$ verbose                  : logi TRUE
+#>   ..$ dynamic_tree_cut         : logi FALSE
 #>  $ inputs      :List of 9
 #>   ..$ bipartite      : logi FALSE
 #>   ..$ weight         : logi TRUE
