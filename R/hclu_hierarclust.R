@@ -635,13 +635,17 @@ hclu_hierarclust <- function(dissimilarity,
       # Compute hierarchical tree
       outputs$algorithm$final.tree <- consensus_tree
       
-      outputs$algorithm$final.tree.coph.cor <- 
-        eval_tree_cpp(consensus_tree$merge, 
-                      consensus_tree$height, 
-                      dist_mat, 
-                      match(consensus_tree$labels, rownames(dist_mat)),
-                      c(TRUE, rep(FALSE, 5)), 
-                      FALSE)$metrics[["ccc"]]
+      #outputs$algorithm$final.tree.coph.cor <- 
+      #  eval_tree_cpp(consensus_tree$merge, 
+      #                consensus_tree$height, 
+      #                dist_mat, 
+      #                match(consensus_tree$labels, rownames(dist_mat)),
+      #                c(TRUE, rep(FALSE, 5)), 
+      #                FALSE)$metrics[["ccc"]]
+      
+      evals <- tree_eval(consensus_tree,
+                         dist_mat)
+      outputs$algorithm$final.tree.coph.cor <- evals$cophcor
       
     } else {
       if(verbose){
@@ -661,13 +665,15 @@ hclu_hierarclust <- function(dissimilarity,
                                                 method = method)
 
         if (optimal_tree_method == "best" || keep_trials != "no") {
-          trial$cophcor <- 
-            eval_tree_cpp(trial$hierartree$merge, 
-                          trial$hierartree$height, 
-                          trial$dist_mat, 
-                          match(trial$hierartree$labels, rownames(trial$dist_mat)),
-                          c(TRUE, rep(FALSE, 5)), 
-                          FALSE)$metrics[["ccc"]]
+          #trial$cophcor <- 
+          #  eval_tree_cpp(trial$hierartree$merge, 
+          #                trial$hierartree$height, 
+          #                trial$dist_mat, 
+          #                match(trial$hierartree$labels, rownames(trial$dist_mat)),
+          #                c(TRUE, rep(FALSE, 5)), 
+          #                FALSE)$metrics[["ccc"]]
+          evals <- tree_eval(trial$hierartree, trial$dist_mat)
+          trial$cophcor <- evals$cophcor
         }
         
         if(keep_trials != "all"){
@@ -717,13 +723,18 @@ hclu_hierarclust <- function(dissimilarity,
 
         final.tree <- consensus_tree
         
-        evals <- eval_tree_cpp(consensus_tree$merge, 
-                               consensus_tree$height, 
-                               dist_mat, 
-                               match(consensus_tree$labels, rownames(dist_mat)),
-                              c(TRUE, rep(FALSE, 5)), 
-                              FALSE)$metrics[["ccc"]]
-        final.tree.metrics <- list(cophcor = evals[1])
+        #evals <- eval_tree_cpp(consensus_tree$merge, 
+        #                       consensus_tree$height, 
+        #                       dist_mat, 
+        #                       match(consensus_tree$labels, rownames(dist_mat)),
+        #                      c(TRUE, rep(FALSE, 5)), 
+        #                      FALSE)$metrics[["ccc"]]
+        #final.tree.metrics <- list(cophcor = evals[1])
+        
+        evals <- tree_eval(consensus_tree, dist_mat)
+        final.tree.metrics <- list(cophcor = evals$cophcor, 
+                                   msd = evals$msd)
+        
       }
       
       # keep_trials
