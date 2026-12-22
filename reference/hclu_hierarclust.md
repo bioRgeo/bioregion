@@ -511,8 +511,7 @@ str(tree1)
 #>  $ algorithm   :List of 5
 #>   ..$ final.tree         :List of 5
 #>   .. ..- attr(*, "class")= chr "hclust"
-#>   ..$ final.tree.coph.cor: Named num 0.535
-#>   .. ..- attr(*, "names")= chr "ccc"
+#>   ..$ final.tree.coph.cor: num 0.535
 #>   ..$ output_n_clust     : num 5
 #>   ..$ output_cut_height  : Named num 0.0835
 #>   .. ..- attr(*, "names")= chr "k_5"

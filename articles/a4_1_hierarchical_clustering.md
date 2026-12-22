@@ -524,8 +524,7 @@ str(tree1)
     ##  $ algorithm   :List of 5
     ##   ..$ final.tree         :List of 5
     ##   .. ..- attr(*, "class")= chr "hclust"
-    ##   ..$ final.tree.coph.cor: Named num 0.701
-    ##   .. ..- attr(*, "names")= chr "ccc"
+    ##   ..$ final.tree.coph.cor: num 0.701
     ##   ..$ trials             : chr "Trials not stored in output"
     ##   ..$ output_n_clust     : Named int [1:3] 2 9 23
     ##   .. ..- attr(*, "names")= chr [1:3] "h_0.6" "h_0.5" "h_0.4"
