@@ -79,32 +79,42 @@
 
 
 <dl><dt id="arg-tree">tree<a class="anchor" aria-label="anchor" href="#arg-tree"></a></dt>
-<dd><p>An output of the <code>hclu_*()</code> functions or an <code>hclust</code> object.</p></dd>
+<dd><p>An output of the <code>hclu_*()</code> functions, an <code>hclust</code> object, or any
+tree that <code><a href="https://rdrr.io/r/stats/as.hclust.html" class="external-link">stats::as.hclust()</a></code> can convert, such as a <code>dendrogram</code>, an
+ultrametric <code>phylo</code> object (<span class="pkg">ape</span>) or an <code>agnes</code> or <code>diana</code> object
+(<span class="pkg">cluster</span>).</p></dd>
 
 
 <dt id="arg-dist-mat">dist_mat<a class="anchor" aria-label="anchor" href="#arg-dist-mat"></a></dt>
 <dd><p>A square <code>matrix</code> of dissimilarities between sites, with the
 site names as row and column names. A <code>dist</code> object is also accepted and
-converted.</p></dd>
+converted. It is required to compute <code>ccc</code>, <code>msd</code> and <code>sdr</code>. If
+<code>dist_mat = NULL</code>, only the metrics based on the tree alone (<code>ac</code>,
+<code>cc</code> and <code>tb</code>) are computed.</p></dd>
 
 
 <dt id="arg-metrics">metrics<a class="anchor" aria-label="anchor" href="#arg-metrics"></a></dt>
 <dd><p>A <code>character</code> vector or a single <code>character</code> string specifying
 the metrics to compute (see Details). Available options are <code>"ccc"</code>, <code>"msd"</code>,
-<code>"sdr"</code>, <code>"ac"</code>, <code>"cc"</code> and <code>"tb"</code>. If <code>"all"</code> is specified, all metrics will
-be calculated. The default is cophenetic correlation coefficient (<code>ccc</code>).</p></dd>
+<code>"sdr"</code>, <code>"ac"</code>, <code>"cc"</code> and <code>"tb"</code>. The default, <code>"all"</code>, computes all the
+metrics (all but <code>"ccc"</code>, <code>"msd"</code> and <code>"sdr"</code> if <code>dist_mat = NULL</code>).</p></dd>
 
 
 <dt id="arg-by-sites">by_sites<a class="anchor" aria-label="anchor" href="#arg-by-sites"></a></dt>
 <dd><p>A <code>logical</code> value indicating whether a table with, for each
 site, the cophenetic correlation coefficient (<code>ccc</code>) and the height of its
-first merge (<code>first_merge</code>), should be returned.</p></dd>
+first merge (<code>first_merge</code>), should be returned. If <code>dist_mat = NULL</code>, <code>ccc</code>
+is not computed and the table only contains <code>first_merge</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A named numeric vector with the requested metrics or, if
-<code>by_sites = TRUE</code>, a list with the vector (<code>metrics</code>) and the table (<code>sites</code>).</p>
+<code>by_sites = TRUE</code>, a list with the vector (<code>metrics</code>) and a <code>data.frame</code>
+(<code>sites</code>) with one row per site, in the order of the sites in <code>dist_mat</code>, and
+three columns: <code>sites</code> (site names), <code>ccc</code> and <code>first_merge</code>. If
+<code>dist_mat = NULL</code>, the sites are in the order of the tree and the <code>ccc</code>
+column is not returned.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -149,11 +159,16 @@ equal size, and values close to 0 for very unbalanced (chained) trees.</p></li>
 </ul><p><code>ac</code>, <code>cc</code> and <code>tb</code> depend on the tree only (<code>ac</code> on its heights, <code>cc</code> and
 <code>tb</code> on its topology alone) and are very fast to compute. <code>ccc</code> and <code>msd</code>
 require a pass over all pairs of sites.</p>
+<p>The dissimilarity matrix (<code>dist_mat</code>) is only needed by <code>ccc</code>, <code>msd</code> and <code>sdr</code>.
+When it is not provided (<code>dist_mat = NULL</code>), only <code>ac</code>, <code>cc</code> and <code>tb</code> are
+computed, and the checks on the matrix are skipped, which saves time for
+large trees.</p>
 <p>With <code>by_sites = TRUE</code>, the correlation between the dissimilarities of each
 site to all the others and the cophenetic distances of this site to all the
 others is also returned (<code>ccc</code>), together with the height of the first merge of
 each site (<code>first_merge</code>, used to compute <code>ac</code>). The per-site <code>ccc</code> is <code>NA</code>
-for sites whose cophenetic distances are all equal.</p>
+for sites whose cophenetic distances are all equal, and it is not computed
+when <code>dist_mat = NULL</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -183,12 +198,12 @@ for sites whose cophenetic distances are all equal.</p>
 <span class="r-in"><span>                       squared <span class="op">=</span> <span class="cn">TRUE</span>,</span></span>
 <span class="r-in"><span>                       symmetrical <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">tree</span> <span class="op">&lt;-</span> <span class="fu"><a href="hclu_hierarclust.html">hclu_hierarclust</a></span><span class="op">(</span><span class="va">dissim</span>, </span></span>
+<span class="r-in"><span><span class="va">tree</span> <span class="op">&lt;-</span> <span class="fu"><a href="hclu_hierarclust.html">hclu_hierarclust</a></span><span class="op">(</span><span class="va">dissim</span>,</span></span>
 <span class="r-in"><span>                         n_clust <span class="op">=</span> <span class="fl">5</span>,</span></span>
-<span class="r-in"><span>                         verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>                       </span></span>
-<span class="r-in"><span>                       </span></span>
-<span class="r-in"><span><span class="fu">eval_tree</span><span class="op">(</span><span class="va">tree</span>, </span></span>
-<span class="r-in"><span>          <span class="va">dist_mat</span>, </span></span>
+<span class="r-in"><span>                         verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu">eval_tree</span><span class="op">(</span><span class="va">tree</span>,</span></span>
+<span class="r-in"><span>          <span class="va">dist_mat</span>,</span></span>
 <span class="r-in"><span>          metrics <span class="op">=</span> <span class="st">"all"</span>,</span></span>
 <span class="r-in"><span>          by_sites <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $metrics</span>
@@ -198,26 +213,33 @@ for sites whose cophenetic distances are all equal.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $sites</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     sites       ccc first_merge</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1   Site1 0.4890435  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2  Site10 0.6331504  0.04761905</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3  Site11 0.8177763  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4  Site12 0.2757093  0.05000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5  Site13 0.7742756  0.02173913</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6  Site14 0.2953936  0.09468975</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7  Site15 0.7166273  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8  Site16        NA  0.13011696</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9  Site17 0.7230233  0.02380952</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10 Site18 0.5306293  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11 Site19 0.8705185  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12  Site2 0.8705185  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13 Site20 0.4623222  0.10729167</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14  Site3 0.6865144  0.04882155</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15  Site4 0.8238634  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16  Site5 0.6952875  0.09047619</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17  Site6 0.2978863  0.00000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18  Site7 0.2938769  0.05000000</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 19  Site8 0.7449888  0.01449275</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 20  Site9 0.6638492  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   Site2 0.8705185  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   Site3 0.6865144  0.04882155</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   Site4 0.8238634  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5   Site5 0.6952875  0.09047619</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   Site6 0.2978863  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7   Site7 0.2938769  0.05000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8   Site8 0.7449888  0.01449275</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9   Site9 0.6638492  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 Site10 0.6331504  0.04761905</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11 Site11 0.8177763  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12 Site12 0.2757093  0.05000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13 Site13 0.7742756  0.02173913</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14 Site14 0.2953936  0.09468975</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15 Site15 0.7166273  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 Site16        NA  0.13011696</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 Site17 0.7230233  0.02380952</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18 Site18 0.5306293  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 Site19 0.8705185  0.00000000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20 Site20 0.4623222  0.10729167</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Without the dissimilarity matrix: only the metrics based on the tree</span></span></span>
+<span class="r-in"><span><span class="fu">eval_tree</span><span class="op">(</span><span class="va">tree</span>,</span></span>
+<span class="r-in"><span>          dist_mat <span class="op">=</span> <span class="cn">NULL</span>,</span></span>
+<span class="r-in"><span>          metrics <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ac"</span>, <span class="st">"cc"</span>, <span class="st">"tb"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        ac        cc        tb </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.7390592 0.5263158 0.7685048 </span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

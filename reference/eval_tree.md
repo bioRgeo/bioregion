@@ -12,33 +12,42 @@ eval_tree(tree, dist_mat, metrics = "all", by_sites = FALSE)
 
 - tree:
 
-  An output of the `hclu_*()` functions or an `hclust` object.
+  An output of the `hclu_*()` functions, an `hclust` object, or any tree
+  that [`stats::as.hclust()`](https://rdrr.io/r/stats/as.hclust.html)
+  can convert, such as a `dendrogram`, an ultrametric `phylo` object
+  (ape) or an `agnes` or `diana` object (cluster).
 
 - dist_mat:
 
   A square `matrix` of dissimilarities between sites, with the site
   names as row and column names. A `dist` object is also accepted and
-  converted.
+  converted. It is required to compute `ccc`, `msd` and `sdr`. If
+  `dist_mat = NULL`, only the metrics based on the tree alone (`ac`,
+  `cc` and `tb`) are computed.
 
 - metrics:
 
   A `character` vector or a single `character` string specifying the
   metrics to compute (see Details). Available options are `"ccc"`,
-  `"msd"`, `"sdr"`, `"ac"`, `"cc"` and `"tb"`. If `"all"` is specified,
-  all metrics will be calculated. The default is cophenetic correlation
-  coefficient (`ccc`).
+  `"msd"`, `"sdr"`, `"ac"`, `"cc"` and `"tb"`. The default, `"all"`,
+  computes all the metrics (all but `"ccc"`, `"msd"` and `"sdr"` if
+  `dist_mat = NULL`).
 
 - by_sites:
 
   A `logical` value indicating whether a table with, for each site, the
   cophenetic correlation coefficient (`ccc`) and the height of its first
-  merge (`first_merge`), should be returned.
+  merge (`first_merge`), should be returned. If `dist_mat = NULL`, `ccc`
+  is not computed and the table only contains `first_merge`.
 
 ## Value
 
 A named numeric vector with the requested metrics or, if
-`by_sites = TRUE`, a list with the vector (`metrics`) and the table
-(`sites`).
+`by_sites = TRUE`, a list with the vector (`metrics`) and a `data.frame`
+(`sites`) with one row per site, in the order of the sites in
+`dist_mat`, and three columns: `sites` (site names), `ccc` and
+`first_merge`. If `dist_mat = NULL`, the sites are in the order of the
+tree and the `ccc` column is not returned.
 
 ## Details
 
@@ -99,12 +108,17 @@ the descriptors of the
 and `tb` on its topology alone) and are very fast to compute. `ccc` and
 `msd` require a pass over all pairs of sites.
 
+The dissimilarity matrix (`dist_mat`) is only needed by `ccc`, `msd` and
+`sdr`. When it is not provided (`dist_mat = NULL`), only `ac`, `cc` and
+`tb` are computed, and the checks on the matrix are skipped, which saves
+time for large trees.
+
 With `by_sites = TRUE`, the correlation between the dissimilarities of
 each site to all the others and the cophenetic distances of this site to
 all the others is also returned (`ccc`), together with the height of the
 first merge of each site (`first_merge`, used to compute `ac`). The
 per-site `ccc` is `NA` for sites whose cophenetic distances are all
-equal.
+equal, and it is not computed when `dist_mat = NULL`.
 
 ## References
 
@@ -158,12 +172,12 @@ dist_mat <- net_to_mat(dissim[, 1:3],
                        squared = TRUE,
                        symmetrical = TRUE)
 
-tree <- hclu_hierarclust(dissim, 
+tree <- hclu_hierarclust(dissim,
                          n_clust = 5,
-                         verbose = FALSE)                       
-                       
-eval_tree(tree, 
-          dist_mat, 
+                         verbose = FALSE)
+
+eval_tree(tree,
+          dist_mat,
           metrics = "all",
           by_sites = TRUE)
 #> $metrics
@@ -173,24 +187,31 @@ eval_tree(tree,
 #> $sites
 #>     sites       ccc first_merge
 #> 1   Site1 0.4890435  0.00000000
-#> 2  Site10 0.6331504  0.04761905
-#> 3  Site11 0.8177763  0.00000000
-#> 4  Site12 0.2757093  0.05000000
-#> 5  Site13 0.7742756  0.02173913
-#> 6  Site14 0.2953936  0.09468975
-#> 7  Site15 0.7166273  0.00000000
-#> 8  Site16        NA  0.13011696
-#> 9  Site17 0.7230233  0.02380952
-#> 10 Site18 0.5306293  0.00000000
-#> 11 Site19 0.8705185  0.00000000
-#> 12  Site2 0.8705185  0.00000000
-#> 13 Site20 0.4623222  0.10729167
-#> 14  Site3 0.6865144  0.04882155
-#> 15  Site4 0.8238634  0.00000000
-#> 16  Site5 0.6952875  0.09047619
-#> 17  Site6 0.2978863  0.00000000
-#> 18  Site7 0.2938769  0.05000000
-#> 19  Site8 0.7449888  0.01449275
-#> 20  Site9 0.6638492  0.00000000
+#> 2   Site2 0.8705185  0.00000000
+#> 3   Site3 0.6865144  0.04882155
+#> 4   Site4 0.8238634  0.00000000
+#> 5   Site5 0.6952875  0.09047619
+#> 6   Site6 0.2978863  0.00000000
+#> 7   Site7 0.2938769  0.05000000
+#> 8   Site8 0.7449888  0.01449275
+#> 9   Site9 0.6638492  0.00000000
+#> 10 Site10 0.6331504  0.04761905
+#> 11 Site11 0.8177763  0.00000000
+#> 12 Site12 0.2757093  0.05000000
+#> 13 Site13 0.7742756  0.02173913
+#> 14 Site14 0.2953936  0.09468975
+#> 15 Site15 0.7166273  0.00000000
+#> 16 Site16        NA  0.13011696
+#> 17 Site17 0.7230233  0.02380952
+#> 18 Site18 0.5306293  0.00000000
+#> 19 Site19 0.8705185  0.00000000
+#> 20 Site20 0.4623222  0.10729167
 #> 
+
+# Without the dissimilarity matrix: only the metrics based on the tree
+eval_tree(tree,
+          dist_mat = NULL,
+          metrics = c("ac", "cc", "tb"))
+#>        ac        cc        tb 
+#> 0.7390592 0.5263158 0.7685048 
 ```
