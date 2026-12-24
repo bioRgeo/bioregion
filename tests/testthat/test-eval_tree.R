@@ -25,7 +25,7 @@ test_that("valid output", {
 
   eval <- eval_tree(clust$algorithm$final.tree, 
                     dist_mat, 
-                    metrics = c("ccc", "msd","sdr", "ac"))
+                    metrics = c("ccc", "ccc", "msd","sdr", "ac"))
   eval <- as.numeric(eval)
   
   expect_equal(as.numeric(clust$algorithm$final.tree.coph.cor), 
@@ -44,7 +44,17 @@ test_that("valid output", {
   expect_equal(length(bysite), 2)
   expect_equal(dim(bysite$sites)[1], dim(dist_mat)[1])
   expect_equal(dim(bysite$sites)[2], 3)
-
+  expect_equal(sum(bysite$sites$sites==rownames(dist_mat)), dim(dist_mat)[1])
+  
+  
+  bysite <- eval_tree(clust, 
+                      dist_mat = NULL, 
+                      metrics = "all",
+                      by_sites = TRUE)
+  expect_equal(length(bysite), 2)
+  expect_equal(dim(bysite$sites)[1], dim(dist_mat)[1])
+  expect_equal(dim(bysite$sites)[2], 2)
+  
 })
 
 # Tests for extrenal package ---------------------------------------------------
@@ -109,5 +119,19 @@ test_that("invalid inputs", {
               metrics = c("all"),
               by_sites = 1),
     "by_sites must be a boolean.")
+  
+  expect_error(
+    eval_tree(clust, 
+              dist_mat = NULL, 
+              metrics = c("ccc"),
+              by_sites = FALSE),
+    "^dist_mat is required to")
+  
+  expect_warning(
+    eval_tree(clust, 
+              dist_mat = NULL, 
+              metrics = c("ccc", "ac"),
+              by_sites = FALSE),
+    "^ccc not computed")
   
 })

@@ -7,24 +7,34 @@
 eval_tree(tree, dist_mat, metrics = "all", by_sites = FALSE)
 }
 \arguments{
-\item{tree}{An output of the \verb{hclu_*()} functions or an \code{hclust} object.}
+\item{tree}{An output of the \verb{hclu_*()} functions, an \code{hclust} object, or any
+tree that \code{\link[stats:as.hclust]{stats::as.hclust()}} can convert, such as a \code{dendrogram}, an
+ultrametric \code{phylo} object (\pkg{ape}) or an \code{agnes} or \code{diana} object
+(\pkg{cluster}).}
 
 \item{dist_mat}{A square \code{matrix} of dissimilarities between sites, with the
 site names as row and column names. A \code{dist} object is also accepted and
-converted.}
+converted. It is required to compute \code{ccc}, \code{msd} and \code{sdr}. If
+\code{dist_mat = NULL}, only the metrics based on the tree alone (\code{ac},
+\code{cc} and \code{tb}) are computed.}
 
 \item{metrics}{A \code{character} vector or a single \code{character} string specifying
 the metrics to compute (see Details). Available options are \code{"ccc"}, \code{"msd"},
-\code{"sdr"}, \code{"ac"}, \code{"cc"} and \code{"tb"}. If \code{"all"} is specified, all metrics will
-be calculated. The default is cophenetic correlation coefficient (\code{ccc}).}
+\code{"sdr"}, \code{"ac"}, \code{"cc"} and \code{"tb"}. The default, \code{"all"}, computes all the
+metrics (all but \code{"ccc"}, \code{"msd"} and \code{"sdr"} if \code{dist_mat = NULL}).}
 
 \item{by_sites}{A \code{logical} value indicating whether a table with, for each
 site, the cophenetic correlation coefficient (\code{ccc}) and the height of its
-first merge (\code{first_merge}), should be returned.}
+first merge (\code{first_merge}), should be returned. If \code{dist_mat = NULL}, \code{ccc}
+is not computed and the table only contains \code{first_merge}.}
 }
 \value{
 A named numeric vector with the requested metrics or, if
-\code{by_sites = TRUE}, a list with the vector (\code{metrics}) and the table (\code{sites}).
+\code{by_sites = TRUE}, a list with the vector (\code{metrics}) and a \code{data.frame}
+(\code{sites}) with one row per site, in the order of the sites in \code{dist_mat}, and
+three columns: \code{sites} (site names), \code{ccc} and \code{first_merge}. If
+\code{dist_mat = NULL}, the sites are in the order of the tree and the \code{ccc}
+column is not returned.
 }
 \description{
 Evaluate the fit of a tree to a dissimilarity matrix
@@ -81,11 +91,17 @@ equal size, and values close to 0 for very unbalanced (chained) trees.}
 \code{tb} on its topology alone) and are very fast to compute. \code{ccc} and \code{msd}
 require a pass over all pairs of sites.
 
+The dissimilarity matrix (\code{dist_mat}) is only needed by \code{ccc}, \code{msd} and \code{sdr}.
+When it is not provided (\code{dist_mat = NULL}), only \code{ac}, \code{cc} and \code{tb} are
+computed, and the checks on the matrix are skipped, which saves time for
+large trees.
+
 With \code{by_sites = TRUE}, the correlation between the dissimilarities of each
 site to all the others and the cophenetic distances of this site to all the
 others is also returned (\code{ccc}), together with the height of the first merge of
 each site (\code{first_merge}, used to compute \code{ac}). The per-site \code{ccc} is \code{NA}
-for sites whose cophenetic distances are all equal.
+for sites whose cophenetic distances are all equal, and it is not computed
+when \code{dist_mat = NULL}.
 }
 \examples{
 comat <- matrix(sample(0:1000, size = 500, replace = TRUE, prob = 1/1:1001),
@@ -99,14 +115,19 @@ dist_mat <- net_to_mat(dissim[, 1:3],
                        squared = TRUE,
                        symmetrical = TRUE)
 
-tree <- hclu_hierarclust(dissim, 
+tree <- hclu_hierarclust(dissim,
                          n_clust = 5,
-                         verbose = FALSE)                       
-                       
-eval_tree(tree, 
-          dist_mat, 
+                         verbose = FALSE)
+
+eval_tree(tree,
+          dist_mat,
           metrics = "all",
           by_sites = TRUE)
+
+# Without the dissimilarity matrix: only the metrics based on the tree
+eval_tree(tree,
+          dist_mat = NULL,
+          metrics = c("ac", "cc", "tb"))
 
 }
 \references{

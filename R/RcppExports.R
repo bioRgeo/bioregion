@@ -5,8 +5,8 @@ abc <- function(comat) {
     .Call(`_bioregion_abc`, comat)
 }
 
-eval_tree_cpp <- function(merge, height, d, leaf_site, metrics, detail) {
-    .Call(`_bioregion_eval_tree_cpp`, merge, height, d, leaf_site, metrics, detail)
+eval_tree_cpp <- function(merge, height, d_in, leaf_site_in, metrics, detail) {
+    .Call(`_bioregion_eval_tree_cpp`, merge, height, d_in, leaf_site_in, metrics, detail)
 }
 
 ihct_node_sizes <- function(merge) {

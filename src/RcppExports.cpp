@@ -22,18 +22,18 @@ BEGIN_RCPP
 END_RCPP
 }
 // eval_tree_cpp
-List eval_tree_cpp(IntegerMatrix merge, NumericVector height, NumericMatrix d, IntegerVector leaf_site, LogicalVector metrics, bool detail);
-RcppExport SEXP _bioregion_eval_tree_cpp(SEXP mergeSEXP, SEXP heightSEXP, SEXP dSEXP, SEXP leaf_siteSEXP, SEXP metricsSEXP, SEXP detailSEXP) {
+List eval_tree_cpp(IntegerMatrix merge, NumericVector height, Nullable<NumericMatrix> d_in, Nullable<IntegerVector> leaf_site_in, LogicalVector metrics, bool detail);
+RcppExport SEXP _bioregion_eval_tree_cpp(SEXP mergeSEXP, SEXP heightSEXP, SEXP d_inSEXP, SEXP leaf_site_inSEXP, SEXP metricsSEXP, SEXP detailSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< IntegerMatrix >::type merge(mergeSEXP);
     Rcpp::traits::input_parameter< NumericVector >::type height(heightSEXP);
-    Rcpp::traits::input_parameter< NumericMatrix >::type d(dSEXP);
-    Rcpp::traits::input_parameter< IntegerVector >::type leaf_site(leaf_siteSEXP);
+    Rcpp::traits::input_parameter< Nullable<NumericMatrix> >::type d_in(d_inSEXP);
+    Rcpp::traits::input_parameter< Nullable<IntegerVector> >::type leaf_site_in(leaf_site_inSEXP);
     Rcpp::traits::input_parameter< LogicalVector >::type metrics(metricsSEXP);
     Rcpp::traits::input_parameter< bool >::type detail(detailSEXP);
-    rcpp_result_gen = Rcpp::wrap(eval_tree_cpp(merge, height, d, leaf_site, metrics, detail));
+    rcpp_result_gen = Rcpp::wrap(eval_tree_cpp(merge, height, d_in, leaf_site_in, metrics, detail));
     return rcpp_result_gen;
 END_RCPP
 }

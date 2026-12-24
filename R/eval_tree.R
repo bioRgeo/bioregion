@@ -1,30 +1,40 @@
 #' Evaluate the fit of a tree to a dissimilarity matrix
 #'
-#' @param tree An output of the `hclu_*()` functions or an `hclust` object.
-#' 
+#' @param tree An output of the `hclu_*()` functions, an `hclust` object, or any
+#' tree that [stats::as.hclust()] can convert, such as a `dendrogram`, an
+#' ultrametric `phylo` object (\pkg{ape}) or an `agnes` or `diana` object
+#' (\pkg{cluster}).
+#'
 #' @param dist_mat A square `matrix` of dissimilarities between sites, with the
 #' site names as row and column names. A `dist` object is also accepted and
-#' converted.
-#' 
+#' converted. It is required to compute `ccc`, `msd` and `sdr`. If
+#' `dist_mat = NULL`, only the metrics based on the tree alone (`ac`,
+#' `cc` and `tb`) are computed.
+#'
 #' @param metrics A `character` vector or a single `character` string specifying
 #' the metrics to compute (see Details). Available options are `"ccc"`, `"msd"`,
-#' `"sdr"`, `"ac"`, `"cc"` and `"tb"`. If `"all"` is specified, all metrics will
-#' be calculated. The default is cophenetic correlation coefficient (`ccc`).
-#'   
-#' @param by_sites A `logical` value indicating whether a table with, for each 
-#' site, the cophenetic correlation coefficient (`ccc`) and the height of its 
-#' first merge (`first_merge`), should be returned.
+#' `"sdr"`, `"ac"`, `"cc"` and `"tb"`. The default, `"all"`, computes all the
+#' metrics (all but `"ccc"`, `"msd"` and `"sdr"` if `dist_mat = NULL`).
 #'
-#' @return A named numeric vector with the requested metrics or, if 
-#' `by_sites = TRUE`, a list with the vector (`metrics`) and the table (`sites`).
-#'   
+#' @param by_sites A `logical` value indicating whether a table with, for each
+#' site, the cophenetic correlation coefficient (`ccc`) and the height of its
+#' first merge (`first_merge`), should be returned. If `dist_mat = NULL`, `ccc`
+#' is not computed and the table only contains `first_merge`.
+#'
+#' @return A named numeric vector with the requested metrics or, if
+#' `by_sites = TRUE`, a list with the vector (`metrics`) and a `data.frame`
+#' (`sites`) with one row per site, in the order of the sites in `dist_mat`, and
+#' three columns: `sites` (site names), `ccc` and `first_merge`. If
+#' `dist_mat = NULL`, the sites are in the order of the tree and the `ccc`
+#' column is not returned.
+#'
 #' @details
 #' Six metrics can be computed to describe how well a tree represents the
 #' dissimilarities it was built from, or how it is shaped. They are
 #' computed in C++ directly from the `merge` and `height` elements of the tree,
 #' without ever building the cophenetic matrix, and only the requested metrics
 #' are calculated. This implementation was inspired by the descriptors of
-#' the [mdendro](https://cran.r-project.org/package=mdendro) package 
+#' the [mdendro](https://cran.r-project.org/package=mdendro) package
 #' (Fernández & Gómez 2025).
 #'
 #' **Fit to the dissimilarities**
@@ -70,17 +80,23 @@
 #' `tb` on its topology alone) and are very fast to compute. `ccc` and `msd`
 #' require a pass over all pairs of sites.
 #'
+#' The dissimilarity matrix (`dist_mat`) is only needed by `ccc`, `msd` and `sdr`.
+#' When it is not provided (`dist_mat = NULL`), only `ac`, `cc` and `tb` are
+#' computed, and the checks on the matrix are skipped, which saves time for
+#' large trees.
+#'
 #' With `by_sites = TRUE`, the correlation between the dissimilarities of each
 #' site to all the others and the cophenetic distances of this site to all the
 #' others is also returned (`ccc`), together with the height of the first merge of
 #' each site (`first_merge`, used to compute `ac`). The per-site `ccc` is `NA`
-#' for sites whose cophenetic distances are all equal.
+#' for sites whose cophenetic distances are all equal, and it is not computed
+#' when `dist_mat = NULL`.
 #'
 #' @references
 #' `r bib_refs(c("Fernandez2020", "Fernandez2025", "Lambert1966", "Maire2015", "Rousseeuw1986", "Sokal1962"))`
-#'   
+#'
 #' @seealso
-#' Associated functions: 
+#' Associated functions:
 #' [hclu_hierarclust] [cut_tree]
 #'
 #' @examples
@@ -94,20 +110,25 @@
 #'                        weight = TRUE,
 #'                        squared = TRUE,
 #'                        symmetrical = TRUE)
-#' 
-#' tree <- hclu_hierarclust(dissim, 
+#'
+#' tree <- hclu_hierarclust(dissim,
 #'                          n_clust = 5,
-#'                          verbose = FALSE)                       
-#'                        
-#' eval_tree(tree, 
-#'           dist_mat, 
+#'                          verbose = FALSE)
+#'
+#' eval_tree(tree,
+#'           dist_mat,
 #'           metrics = "all",
 #'           by_sites = TRUE)
-#' 
+#'
+#' # Without the dissimilarity matrix: only the metrics based on the tree
+#' eval_tree(tree,
+#'           dist_mat = NULL,
+#'           metrics = c("ac", "cc", "tb"))
+#'
 #' @export
 eval_tree <- function(tree,
-                      dist_mat, 
-                      metrics = "all", 
+                      dist_mat,
+                      metrics = "all",
                       by_sites = FALSE) {
   
   # Control tree
@@ -153,32 +174,18 @@ eval_tree <- function(tree,
       nrow(tree$merge) != length(tree$height)) {
     stop("The tree must have a valid merge matrix and heights.", call. = FALSE)
   }
-  
-  # Control dist_mat
-  if (inherits(dist_mat, "dist")) dist_mat <- as.matrix(dist_mat)
-  controls(args = NULL, data = dist_mat, type = "input_dist_mat")
-  
-  # Match the sites of the tree to the rows of dist_mat
   n_sites <- nrow(tree$merge) + 1L
-  if (!is.null(tree$labels) && !is.null(rownames(dist_mat))) {
-    leaf_site <- match(tree$labels, rownames(dist_mat))
-  } else {
-    leaf_site <- seq_len(n_sites)
-  }
-  if (anyNA(leaf_site) || n_sites != nrow(dist_mat)) {
-    stop("The sites of the tree do not match those of the dissimilarity ",
-         "matrix.", call. = FALSE)
-  }
   
   # Control metrics
   all_metrics <- c("ccc", "msd", "sdr", "ac", "cc", "tb")
   controls(args = metrics, data = NULL, type = "character_vector")
-  if ("all" %in% metrics) {
+  all_requested <- "all" %in% metrics
+  if (all_requested) {
     metrics <- all_metrics
   }
-  if (length(intersect(all_metrics, metrics)) !=
-      length(metrics)) {
-    stop(paste0("One or several metric(s) chosen are not", 
+  metrics <- unique(metrics)
+  if (!all(metrics %in% all_metrics)) {
+    stop(paste0("One or several metric(s) chosen are not",
                 " available.\n",
                 "Please choose from the following:\n",
                 "ccc, msd, sdr, ac, cc and tb."),
@@ -187,28 +194,70 @@ eval_tree <- function(tree,
   
   # Control by_sites
   controls(args = by_sites, data = NULL, type = "boolean")
-
+  
+  # Control dist_mat
+  if (is.null(dist_mat)) {
+    # Without dist_mat, ccc, msd and sdr (and ccc by site) cannot be computed
+    dist_metrics <- c("ccc", "msd", "sdr")
+    if (all(metrics %in% dist_metrics)) {
+      stop("dist_mat is required to compute ",
+           paste(metrics, collapse = ", "), ".", call. = FALSE)
+    }
+    dropped <- intersect(metrics, dist_metrics)
+    if (length(dropped) > 0) {
+      if (!all_requested) {
+        warning(paste(dropped, collapse = ", "),
+                " not computed (dist_mat is NULL).", call. = FALSE)
+      }
+      metrics <- setdiff(metrics, dist_metrics)
+    }
+    leaf_site <- NULL
+  } else {
+    if (inherits(dist_mat, "dist")) dist_mat <- as.matrix(dist_mat)
+    controls(args = NULL, data = dist_mat, type = "input_dist_mat")
+    
+    # Match the sites of the tree to the rows of dist_mat
+    if (!is.null(tree$labels) && !is.null(rownames(dist_mat))) {
+      leaf_site <- match(tree$labels, rownames(dist_mat))
+    } else {
+      leaf_site <- seq_len(n_sites)
+    }
+    if (anyNA(leaf_site) || n_sites != nrow(dist_mat)) {
+      stop("The sites of the tree do not match those of the dissimilarity ",
+           "matrix.", call. = FALSE)
+    }
+  }
   
   # Run eval_tree_cpp
-  res <- eval_tree_cpp(tree$merge, 
-                       tree$height, 
-                       dist_mat, 
+  res <- eval_tree_cpp(tree$merge,
+                       tree$height,
+                       dist_mat,
                        leaf_site,
-                       all_metrics %in% metrics, 
+                       all_metrics %in% metrics,
                        by_sites)
   
   # Output
-  out <- res$metrics[metrics]  
+  out <- res$metrics[metrics]
   if ("ccc" %in% metrics && is.na(out[["ccc"]])) {
-    warning("The standard deviation is zero.")  
+    warning("The standard deviation is zero.", call. = FALSE)
   }
   
   # Return
   if (by_sites) {
-    out <-list(metrics = out,
-               sites = data.frame(sites = tree$labels,
-                                  ccc = res$ccc_site, 
-                                  first_merge = res$first_merge))
-  } 
+    labs <- if (!is.null(tree$labels)) tree$labels else seq_len(n_sites)
+    if (is.null(dist_mat)) {
+      # No ccc by site without dist_mat: sites in the order of the tree
+      sites <- data.frame(sites = labs,
+                          first_merge = res$first_merge)
+    } else {
+      # The C++ code returns the sites in the order of the leaves of the tree:
+      # put them back in the order of dist_mat
+      ord <- order(leaf_site)
+      sites <- data.frame(sites = labs[ord],
+                          ccc = res$ccc_site[ord],
+                          first_merge = res$first_merge[ord])
+    }
+    out <- list(metrics = out, sites = sites)
+  }
   return(out)
 }
